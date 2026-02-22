@@ -1,0 +1,1045 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#0A0F1E">
+<meta name="description" content="LexDraft PH — Philippine Legal Engagement Contract Generator 2026">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="LexDraft PH">
+<title>LexDraft PH — Contract Generator</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=DM+Sans:wght@300;400;500;600&display=swap');
+:root{--font-display:'Playfair Display',Georgia,serif;--font-body:'DM Sans',system-ui,sans-serif;--fs-xl:clamp(1.4rem,4vw,1.875rem);--fs-lg:clamp(0.975rem,2.5vw,1.075rem);--fs-md:0.9375rem;--fs-sm:0.8125rem;--bg-base:#0A0F1E;--bg-surface:#111827;--bg-card:#151D2E;--bg-elevated:#1C2640;--bg-input:#0F1523;--border-subtle:rgba(255,255,255,0.06);--border-strong:rgba(255,255,255,0.12);--border-accent:rgba(180,148,72,0.38);--gold:#B49448;--gold-lt:#D4AF5A;--gold-dim:rgba(180,148,72,0.13);--blue:#3B82F6;--red:#EF4444;--green:#22C55E;--text-1:#F1F5F9;--text-2:#94A3B8;--text-3:#64748B;--text-inv:#0A0F1E;--shadow-sm:0 1px 3px rgba(0,0,0,.45);--shadow-md:0 4px 16px rgba(0,0,0,.55);--shadow-lg:0 8px 32px rgba(0,0,0,.65);--glow-gold:0 0 18px rgba(180,148,72,.28);--sp1:8px;--sp2:16px;--sp3:24px;--sp4:32px;--sp5:40px;--sp6:48px;--r-sm:6px;--r-md:12px;--r-lg:16px;--r-xl:24px;--nav-h:72px;--ease:0.2s cubic-bezier(.4,0,.2,1)}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{font-family:var(--font-body);font-size:var(--fs-md);color:var(--text-1);background:var(--bg-base);min-height:100dvh;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+:focus-visible{outline:2px solid var(--gold-lt);outline-offset:3px;border-radius:var(--r-sm)}
+::-webkit-scrollbar{width:4px}::-webkit-scrollbar-track{background:var(--bg-base)}::-webkit-scrollbar-thumb{background:var(--border-strong);border-radius:4px}
+.app-shell{display:flex;flex-direction:column;min-height:100dvh;max-width:480px;margin:0 auto;position:relative}
+.page-content{flex:1;overflow-y:auto;padding:var(--sp3) var(--sp2) calc(var(--nav-h) + var(--sp3));overscroll-behavior:contain}
+.view{display:none;animation:fs .25s ease}.view.active{display:block}
+@keyframes fs{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+.bottom-nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:480px;height:var(--nav-h);background:rgba(17,24,39,.96);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border-top:1px solid var(--border-subtle);display:grid;grid-template-columns:repeat(5,1fr);align-items:center;z-index:100;padding-bottom:env(safe-area-inset-bottom)}
+.nav-item{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;cursor:pointer;min-height:44px;padding:var(--sp1);border:none;background:none;color:var(--text-3);font-family:var(--font-body);font-size:var(--fs-sm);font-weight:500;transition:color var(--ease);position:relative;-webkit-tap-highlight-color:transparent}
+.nav-item::before{content:'';position:absolute;top:0;left:50%;transform:translateX(-50%) scaleX(0);width:32px;height:2px;background:var(--gold-lt);border-radius:0 0 2px 2px;box-shadow:var(--glow-gold);transition:transform var(--ease)}
+.nav-item.active{color:var(--gold-lt)}.nav-item.active::before{transform:translateX(-50%) scaleX(1)}
+.nav-icon-wrap{width:36px;height:28px;display:flex;align-items:center;justify-content:center;border-radius:var(--r-sm);transition:background var(--ease)}
+.nav-item.active .nav-icon-wrap{background:var(--gold-dim)}.nav-icon{width:24px;height:24px;fill:currentColor;flex-shrink:0}
+.page-title{font-family:var(--font-display);font-size:var(--fs-xl);font-weight:700;color:var(--text-1);letter-spacing:-.02em;line-height:1.2}
+.sec-title{font-family:var(--font-display);font-size:var(--fs-lg);font-weight:600;color:var(--text-1)}
+.caption{font-size:var(--fs-sm);color:var(--text-3);line-height:1.5}
+.card{background:var(--bg-card);border:1px solid var(--border-subtle);border-radius:var(--r-lg);padding:var(--sp3);box-shadow:var(--shadow-md);transition:border-color var(--ease)}.card:hover{border-color:var(--border-strong)}.card-acc{border-color:var(--border-accent);background:linear-gradient(135deg,var(--bg-card),var(--bg-elevated))}
+.form-group{display:flex;flex-direction:column;gap:var(--sp1);margin-bottom:var(--sp2)}.form-label{font-size:var(--fs-sm);font-weight:600;color:var(--text-2);text-transform:uppercase;letter-spacing:.06em}.form-req{color:var(--red);margin-left:2px}
+.form-input,.form-select,.form-textarea{font-family:var(--font-body);font-size:var(--fs-md);color:var(--text-1);background:var(--bg-input);border:1px solid var(--border-strong);border-radius:var(--r-sm);padding:12px var(--sp2);min-height:44px;width:100%;transition:border-color var(--ease),box-shadow var(--ease);appearance:none;-webkit-appearance:none}
+.form-input::placeholder,.form-textarea::placeholder{color:var(--text-3)}
+.form-input:focus,.form-select:focus,.form-textarea:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(180,148,72,.15);outline:none}.form-input.error{border-color:var(--red)!important}
+.form-select{padding-right:40px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%2394A3B8'%3E%3Cpath d='M7 10l5 5 5-5z'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 12px center;background-size:20px;cursor:pointer}
+.form-select option{background:var(--bg-elevated);color:var(--text-1)}.form-textarea{min-height:88px;resize:vertical;line-height:1.6}.form-hint{font-size:var(--fs-sm);color:var(--text-3);margin-top:2px}
+.col-2{display:grid;grid-template-columns:1fr 1fr;gap:var(--sp1)}.other-field{display:none;margin-top:var(--sp1)}.other-field.visible{display:block}
+.btn{font-family:var(--font-body);font-size:var(--fs-md);font-weight:600;border:none;border-radius:var(--r-sm);padding:12px var(--sp3);min-height:44px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:var(--sp1);transition:all var(--ease);text-decoration:none;white-space:nowrap;-webkit-tap-highlight-color:transparent}
+.btn-primary{background:var(--gold);color:var(--text-inv)}.btn-primary:hover,.btn-primary:focus-visible{background:var(--gold-lt);box-shadow:var(--glow-gold);transform:translateY(-1px)}
+.btn-secondary{background:transparent;color:var(--gold-lt);border:1px solid var(--border-accent)}.btn-secondary:hover{background:var(--gold-dim)}
+.btn-ghost{background:transparent;color:var(--text-2);border:1px solid var(--border-subtle)}.btn-ghost:hover{border-color:var(--border-strong);color:var(--text-1)}
+.btn-danger{background:rgba(239,68,68,.1);color:var(--red);border:1px solid rgba(239,68,68,.2)}.btn-danger:hover{background:rgba(239,68,68,.18)}
+.btn-sm{font-size:var(--fs-sm);padding:8px var(--sp2);min-height:36px}.btn-full{width:100%}.btn-row{display:flex;gap:var(--sp1);flex-wrap:wrap}
+.toggle-row{display:flex;align-items:center;justify-content:space-between;gap:var(--sp2);padding:12px 0;border-bottom:1px solid var(--border-subtle)}.toggle-row:last-child{border-bottom:none}
+.toggle-label{font-size:var(--fs-md);font-weight:500;color:var(--text-1)}.toggle-desc{font-size:var(--fs-sm);color:var(--text-3);margin-top:2px}
+.toggle-switch{position:relative;width:44px;height:44px;display:flex;align-items:center;justify-content:center;cursor:pointer;flex-shrink:0}
+.toggle-switch input{opacity:0;width:0;height:0;position:absolute}.toggle-track{position:absolute;width:44px;height:24px;background:var(--bg-elevated);border:1px solid var(--border-strong);border-radius:12px;transition:all var(--ease)}.toggle-thumb{position:absolute;top:50%;left:3px;transform:translateY(-50%);width:18px;height:18px;background:var(--text-3);border-radius:50%;transition:all var(--ease)}
+.toggle-switch input:checked~.toggle-track{background:var(--gold-dim);border-color:var(--gold)}.toggle-switch input:checked~.toggle-thumb{left:23px;background:var(--gold-lt);box-shadow:var(--glow-gold)}
+.badge{display:inline-flex;align-items:center;gap:4px;font-size:var(--fs-sm);font-weight:600;padding:4px 10px;border-radius:20px;white-space:nowrap}
+.badge-gold{background:var(--gold-dim);color:var(--gold-lt);border:1px solid var(--border-accent)}.badge-blue{background:rgba(59,130,246,.1);color:#93C5FD;border:1px solid rgba(59,130,246,.2)}.badge-green{background:rgba(34,197,94,.1);color:#86EFAC;border:1px solid rgba(34,197,94,.2)}
+.divider{height:1px;background:var(--border-subtle);margin:var(--sp3) 0}.section-sep{display:flex;align-items:center;gap:var(--sp2);margin:var(--sp3) 0}.section-sep::before,.section-sep::after{content:'';flex:1;height:1px;background:var(--border-subtle)}.section-sep span{font-size:var(--fs-sm);color:var(--text-3);font-weight:600;text-transform:uppercase;letter-spacing:.08em;white-space:nowrap}
+.page-header{margin-bottom:var(--sp3);padding-bottom:var(--sp3);border-bottom:1px solid var(--border-subtle)}.page-header .badge{margin-bottom:var(--sp1)}.page-header .caption{margin-top:var(--sp1)}
+.steps{display:flex;gap:var(--sp1);margin-bottom:var(--sp3)}.step-dot{flex:1;height:3px;background:var(--border-subtle);border-radius:2px;transition:background var(--ease)}.step-dot.done{background:var(--gold)}.step-dot.active{background:var(--gold-lt);box-shadow:var(--glow-gold)}
+.stats-grid{display:grid;grid-template-columns:1fr 1fr;gap:var(--sp2);margin-bottom:var(--sp3)}.stat-card{background:var(--bg-card);border:1px solid var(--border-subtle);border-radius:var(--r-md);padding:var(--sp2)}.stat-value{font-family:var(--font-display);font-size:var(--fs-xl);font-weight:700;color:var(--text-1);line-height:1}.stat-label{font-size:var(--fs-sm);color:var(--text-3);margin-top:4px}
+.draft-list{display:flex;flex-direction:column;gap:var(--sp2)}.draft-card{background:var(--bg-card);border:1px solid var(--border-subtle);border-radius:var(--r-md);padding:var(--sp2);cursor:pointer;transition:all var(--ease)}.draft-card:hover{border-color:var(--border-accent);background:var(--bg-elevated);box-shadow:var(--shadow-md)}.draft-card-header{display:flex;align-items:flex-start;justify-content:space-between;gap:var(--sp1);margin-bottom:var(--sp1)}.draft-card-title{font-family:var(--font-display);font-size:var(--fs-lg);font-weight:600;color:var(--text-1);line-height:1.3}.draft-card-meta{display:flex;gap:var(--sp1);align-items:center;flex-wrap:wrap}.draft-card-time{font-size:var(--fs-sm);color:var(--text-3)}
+.clause-section-header{display:flex;align-items:center;gap:var(--sp1);margin-bottom:var(--sp2);padding-bottom:var(--sp1);border-bottom:1px solid var(--border-subtle)}.clause-num{width:24px;height:24px;background:var(--gold-dim);border:1px solid var(--border-accent);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:var(--fs-sm);font-weight:700;color:var(--gold-lt);flex-shrink:0}
+.log-grid{display:grid;grid-template-columns:auto 1fr auto;gap:0;background:var(--bg-card);border:1px solid var(--border-subtle);border-radius:var(--r-md);overflow:hidden}.log-grid-header{display:contents}.log-grid-header>div{background:var(--bg-elevated);padding:10px var(--sp2);font-size:var(--fs-sm);font-weight:700;color:var(--text-2);text-transform:uppercase;letter-spacing:.06em;border-bottom:1px solid var(--border-strong)}.log-row{display:contents;cursor:pointer}.log-row>div{padding:12px var(--sp2);font-size:var(--fs-sm);color:var(--text-2);border-bottom:1px solid var(--border-subtle);display:flex;align-items:center;transition:background var(--ease)}.log-row:hover>div{background:var(--bg-elevated)}.log-row:last-child>div{border-bottom:none}.log-version{font-family:var(--font-display);font-weight:700;color:var(--gold-lt);font-size:var(--fs-md)}
+#contract-preview-frame{width:100%;background:#fff;border-radius:var(--r-md);overflow:hidden;box-shadow:var(--shadow-lg),var(--glow-gold);border:1px solid var(--border-accent);margin-bottom:var(--sp3)}
+.schedule-row-wrap{border:1px solid var(--border-subtle);border-radius:var(--r-sm);padding:var(--sp2);margin-bottom:var(--sp1);background:var(--bg-input)}.schedule-remove{min-height:36px;width:36px;display:flex;align-items:center;justify-content:center;background:rgba(239,68,68,.08);border:1px solid rgba(239,68,68,.15);border-radius:var(--r-sm);color:var(--red);cursor:pointer;font-size:18px;transition:all var(--ease);-webkit-tap-highlight-color:transparent;flex-shrink:0}.schedule-remove:hover{background:rgba(239,68,68,.18)}
+.checkbox-row{display:flex;align-items:flex-start;gap:var(--sp1);padding:var(--sp1) 0}.checkbox-input{width:20px;height:20px;min-width:20px;border:2px solid var(--border-strong);border-radius:4px;background:var(--bg-input);cursor:pointer;appearance:none;-webkit-appearance:none;position:relative;margin-top:2px;transition:all var(--ease)}.checkbox-input:checked{background:var(--gold);border-color:var(--gold)}.checkbox-input:checked::after{content:'';position:absolute;left:5px;top:2px;width:6px;height:10px;border:2px solid var(--text-inv);border-top:none;border-left:none;transform:rotate(45deg)}.checkbox-label{font-size:var(--fs-sm);color:var(--text-2);line-height:1.5;cursor:pointer;user-select:none}
+.search-row{display:flex;gap:var(--sp1);margin-bottom:var(--sp2)}.search-input{flex:1;font-family:var(--font-body);font-size:var(--fs-md);color:var(--text-1);background:var(--bg-input);border:1px solid var(--border-strong);border-radius:var(--r-sm);padding:10px var(--sp2);min-height:44px;transition:border-color var(--ease);appearance:none}.search-input::placeholder{color:var(--text-3)}.search-input:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(180,148,72,.12);outline:none}
+.empty-state{text-align:center;padding:var(--sp6) var(--sp3);color:var(--text-3)}.empty-icon{font-size:48px;margin-bottom:var(--sp2);opacity:.5}
+.toast{position:fixed;top:var(--sp3);left:50%;transform:translateX(-50%) translateY(-80px);background:var(--bg-elevated);border:1px solid var(--border-accent);border-radius:var(--r-md);padding:12px var(--sp3);font-size:var(--fs-sm);font-weight:600;color:var(--text-1);box-shadow:var(--shadow-lg);z-index:300;white-space:nowrap;transition:transform .3s cubic-bezier(.34,1.56,.64,1);pointer-events:none}.toast.show{transform:translateX(-50%) translateY(0)}
+.welcome-card{background:linear-gradient(135deg,#1a2540,#111827);border:1px solid var(--border-accent);border-radius:var(--r-xl);padding:var(--sp4) var(--sp3);margin-bottom:var(--sp3);position:relative;overflow:hidden}.welcome-card::before{content:'';position:absolute;top:-40px;right:-40px;width:160px;height:160px;background:radial-gradient(circle,rgba(180,148,72,.12),transparent 70%);pointer-events:none}.welcome-greeting{font-size:var(--fs-sm);color:var(--text-2);font-weight:500;margin-bottom:4px}.welcome-name{font-family:var(--font-display);font-size:var(--fs-xl);font-weight:700;color:var(--text-1);margin-bottom:var(--sp1)}.welcome-subtitle{font-size:var(--fs-sm);color:var(--text-3)}
+.quick-actions{display:grid;grid-template-columns:1fr 1fr;gap:var(--sp2);margin-bottom:var(--sp3)}.quick-action-btn{background:var(--bg-card);border:1px solid var(--border-subtle);border-radius:var(--r-md);padding:var(--sp2);cursor:pointer;text-align:left;transition:all var(--ease);min-height:64px;display:flex;flex-direction:column;gap:6px;-webkit-tap-highlight-color:transparent}.quick-action-btn:hover{border-color:var(--border-accent);background:var(--bg-elevated);box-shadow:var(--shadow-md);transform:translateY(-1px)}.quick-action-icon{font-size:20px}.quick-action-label{font-size:var(--fs-sm);font-weight:600;color:var(--text-1)}
+.settings-section{margin-bottom:var(--sp3)}.settings-section-title{font-size:var(--fs-sm);font-weight:700;color:var(--text-3);text-transform:uppercase;letter-spacing:.08em;margin-bottom:var(--sp1);padding-left:4px}.settings-item{display:flex;align-items:center;justify-content:space-between;gap:var(--sp2);padding:14px var(--sp2);background:var(--bg-card);border:1px solid var(--border-subtle);border-radius:var(--r-sm);margin-bottom:4px;cursor:pointer;transition:border-color var(--ease);min-height:44px}.settings-item:hover{border-color:var(--border-strong)}.settings-item-label{font-size:var(--fs-md);color:var(--text-1);font-weight:500}.settings-item-value{font-size:var(--fs-sm);color:var(--text-3)}
+.install-banner{display:none;align-items:center;gap:var(--sp2);background:linear-gradient(135deg,var(--bg-elevated),var(--bg-card));border:1px solid var(--border-accent);border-radius:var(--r-md);padding:var(--sp2);margin-bottom:var(--sp2)}.install-banner.visible{display:flex}
+@media print{.bottom-nav,.btn,.page-header .badge,.install-banner,.steps,.search-row,.quick-actions,.welcome-card,.stats-grid,.draft-list,.settings-section{display:none!important}body{background:#fff;color:#000}.page-content{padding:0}.app-shell{max-width:none}#contract-preview-frame{box-shadow:none;border:none}@page{size:A4;margin:2.5cm 2cm 2.5cm 2.5cm}}
+</style>
+</head>
+<body>
+<div class="app-shell">
+  <div class="toast" id="toast" role="alert" aria-live="polite"></div>
+  <div class="install-banner" id="install-banner" style="margin:16px 16px 0">
+    <div style="flex:1"><div style="font-size:var(--fs-sm);font-weight:700;color:var(--text-1)">Install LexDraft PH</div><div style="font-size:var(--fs-sm);color:var(--text-3)">Add to home screen for offline use</div></div>
+    <button class="btn btn-primary btn-sm" id="install-btn">Install</button>
+    <button class="btn btn-ghost btn-sm" id="install-dismiss">&#x2715;</button>
+  </div>
+  <main class="page-content" id="page-content">
+
+    <!-- DASHBOARD -->
+    <div class="view active" id="view-dashboard">
+      <div class="welcome-card">
+        <div class="welcome-greeting">Welcome back,</div>
+        <div class="welcome-name" id="dash-lawyer-name">Atty. &#8212;</div>
+        <div class="welcome-subtitle">LexDraft PH &middot; Philippine Legal Contract Generator &middot; 2026</div>
+      </div>
+      <div class="stats-grid">
+        <div class="stat-card"><div class="stat-value" id="stat-drafts">0</div><div class="stat-label">Saved Drafts</div></div>
+        <div class="stat-card"><div class="stat-value" id="stat-generated">0</div><div class="stat-label">Generated</div></div>
+        <div class="stat-card"><div class="stat-value" id="stat-clients">0</div><div class="stat-label">Clients</div></div>
+        <div class="stat-card"><div class="stat-value" id="stat-revisions">0</div><div class="stat-label">Revisions</div></div>
+      </div>
+      <div class="section-sep"><span>Quick Actions</span></div>
+      <div class="quick-actions">
+        <button class="quick-action-btn" onclick="switchView('new-contract')"><div class="quick-action-icon">&#x1F4C4;</div><div class="quick-action-label">New Contract</div></button>
+        <button class="quick-action-btn" onclick="switchView('clause-builder')"><div class="quick-action-icon">&#x1F9E9;</div><div class="quick-action-label">Clause Builder</div></button>
+        <button class="quick-action-btn" onclick="switchView('revision-log')"><div class="quick-action-icon">&#x1F4CB;</div><div class="quick-action-label">Revision Log</div></button>
+        <button class="quick-action-btn" onclick="switchView('settings')"><div class="quick-action-icon">&#x2699;&#xFE0F;</div><div class="quick-action-label">Settings</div></button>
+      </div>
+      <div class="section-sep"><span>Recent Drafts</span></div>
+      <div class="draft-list" id="dash-drafts-list">
+        <div class="empty-state"><div class="empty-icon">&#x1F4C1;</div><div style="font-size:var(--fs-md);font-weight:600;color:var(--text-2);margin-bottom:4px">No drafts yet</div><div class="caption">Start a new contract to see it here</div></div>
+      </div>
+    </div>
+
+    <!-- NEW CONTRACT Step 1 -->
+    <div class="view" id="view-new-contract">
+      <div class="page-header">
+        <div class="badge badge-gold">Step 1 of 3</div>
+        <h1 class="page-title">New Contract</h1>
+        <div class="caption">Enter party information and case details.</div>
+      </div>
+      <div class="steps"><div class="step-dot active"></div><div class="step-dot"></div><div class="step-dot"></div></div>
+      <div class="card card-acc" style="margin-bottom:var(--sp3)">
+        <div class="clause-section-header"><div class="clause-num">A</div><h2 class="sec-title">Counsel Information</h2></div>
+        <div class="form-group"><label class="form-label" for="atty-name">Full Name with Title<span class="form-req">*</span></label><input class="form-input" id="atty-name" type="text" placeholder="Atty. Juan Dela Cruz"></div>
+        <div class="form-group"><label class="form-label" for="atty-firm">Law Firm / Office Name</label><input class="form-input" id="atty-firm" type="text" placeholder="Dela Cruz Law Office"></div>
+        <div class="form-group"><label class="form-label" for="atty-address">Office Address</label><input class="form-input" id="atty-address" type="text" placeholder="Unit 1, BGC Tower, Taguig City"></div>
+        <div class="col-2">
+          <div class="form-group"><label class="form-label" for="atty-ibp">IBP No.<span class="form-req">*</span></label><input class="form-input" id="atty-ibp" type="text" placeholder="IBP-123456"></div>
+          <div class="form-group"><label class="form-label" for="atty-ibp-chapter">IBP Chapter</label><input class="form-input" id="atty-ibp-chapter" type="text" placeholder="Makati, QC, Manila..."></div>
+        </div>
+        <div class="col-2">
+          <div class="form-group"><label class="form-label" for="atty-ptr">PTR No.<span class="form-req">*</span></label><input class="form-input" id="atty-ptr" type="text" placeholder="PTR-789012"></div>
+          <div class="form-group"><label class="form-label" for="atty-roll">Roll No.<span class="form-req">*</span></label><input class="form-input" id="atty-roll" type="text" placeholder="123456"></div>
+        </div>
+        <div class="form-group"><label class="form-label" for="atty-mcle">MCLE Compliance No.</label><input class="form-input" id="atty-mcle" type="text" placeholder="IV-0012345"><div class="form-hint">Required under CPRA 2023</div></div>
+        <div class="col-2">
+          <div class="form-group"><label class="form-label" for="atty-email">Email</label><input class="form-input" id="atty-email" type="email" placeholder="atty@lawfirm.ph"></div>
+          <div class="form-group"><label class="form-label" for="atty-contact">Contact</label><input class="form-input" id="atty-contact" type="tel" placeholder="+63 917 000 0000"></div>
+        </div>
+        <div class="form-group"><label class="form-label" for="atty-vat">VAT Reg. No. (if VAT-registered)</label><input class="form-input" id="atty-vat" type="text" placeholder="000-000-000-000 VAT"></div>
+      </div>
+      <div class="card" style="margin-bottom:var(--sp3)">
+        <div class="clause-section-header"><div class="clause-num">B</div><h2 class="sec-title">Client Information</h2></div>
+        <div class="form-group"><label class="form-label" for="client-name">Client Full Name / Entity<span class="form-req">*</span></label><input class="form-input" id="client-name" type="text" placeholder="Maria Santos / XYZ Corporation"></div>
+        <div class="col-2">
+          <div class="form-group">
+            <label class="form-label" for="client-type">Client Type<span class="form-req">*</span></label>
+            <select class="form-select" id="client-type" onchange="onClientTypeChange()">
+              <option value="">&#8212; Select &#8212;</option>
+              <option>Individual</option><option>Corporation</option><option>Partnership</option>
+              <option>Sole Proprietorship</option><option>Government Entity</option>
+              <option>Non-Profit Organization</option><option>Estate</option><option>Other</option>
+            </select>
+            <div class="other-field" id="client-type-other-wrap"><input class="form-input" id="client-type-other" placeholder="Specify client type"></div>
+          </div>
+          <div class="form-group"><label class="form-label" for="client-nationality">Nationality</label><input class="form-input" id="client-nationality" type="text" placeholder="Filipino"></div>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="client-civil-status">Civil Status</label>
+          <select class="form-select" id="client-civil-status">
+            <option value="">&#8212; Select &#8212;</option><option>Single</option><option>Married</option>
+            <option>Widowed</option><option>Legally Separated</option><option>Annulled</option><option>N/A (Entity)</option>
+          </select>
+        </div>
+        <div class="form-group"><label class="form-label" for="client-address">Client Address<span class="form-req">*</span></label><input class="form-input" id="client-address" type="text" placeholder="123 Rizal Ave., Quezon City"></div>
+        <div class="col-2">
+          <div class="form-group"><label class="form-label" for="client-email">Email</label><input class="form-input" id="client-email" type="email" placeholder="client@email.com"></div>
+          <div class="form-group"><label class="form-label" for="client-contact">Contact</label><input class="form-input" id="client-contact" type="tel" placeholder="+63 918 000 0000"></div>
+        </div>
+        <div class="col-2">
+          <div class="form-group"><label class="form-label" for="client-tin">TIN</label><input class="form-input" id="client-tin" type="text" placeholder="000-000-000-000"></div>
+          <div class="form-group">
+            <label class="form-label" for="client-id-type">Gov't ID Type</label>
+            <select class="form-select" id="client-id-type">
+              <option value="">&#8212; Select &#8212;</option><option>PhilSys / National ID</option><option>Passport</option>
+              <option>Driver's License</option><option>UMID</option><option>PRC ID</option>
+              <option>Voter's ID</option><option>SSS ID</option><option>Other Gov't ID</option>
+            </select>
+          </div>
+        </div>
+        <div class="col-2">
+          <div class="form-group"><label class="form-label" for="client-id-no">ID Number</label><input class="form-input" id="client-id-no" type="text" placeholder="For notarization"></div>
+          <div class="form-group"><label class="form-label" for="client-ctc">CTC No. (Cedula)</label><input class="form-input" id="client-ctc" type="text" placeholder="Community Tax Certificate"></div>
+        </div>
+        <div id="rep-group" style="display:none">
+          <div style="background:var(--bg-input);border-radius:var(--r-sm);padding:var(--sp2);border:1px solid var(--border-subtle)">
+            <div style="font-size:var(--fs-sm);font-weight:700;color:var(--text-2);margin-bottom:var(--sp2);text-transform:uppercase;letter-spacing:.06em">Authorized Representative</div>
+            <div class="form-group"><label class="form-label" for="rep-name">Representative Full Name</label><input class="form-input" id="rep-name" type="text" placeholder="Authorized signatory full name"></div>
+            <div class="col-2">
+              <div class="form-group"><label class="form-label" for="rep-designation">Position</label><input class="form-input" id="rep-designation" type="text" placeholder="President / CEO / GM"></div>
+              <div class="form-group">
+                <label class="form-label" for="rep-auth-doc">Authority Document</label>
+                <select class="form-select" id="rep-auth-doc">
+                  <option value="">&#8212; Select &#8212;</option><option>Board Resolution</option>
+                  <option>Special Power of Attorney</option><option>General Power of Attorney</option>
+                  <option>Secretary's Certificate</option><option>Articles of Partnership</option>
+                </select>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="card" style="margin-bottom:var(--sp3)">
+        <div class="clause-section-header"><div class="clause-num">C</div><h2 class="sec-title">Contract &amp; Case Details</h2></div>
+        <div class="form-group"><label class="form-label" for="contract-title">Contract Title</label><input class="form-input" id="contract-title" type="text" placeholder="Engagement Agreement for [Matter Name]"></div>
+        <div class="form-group">
+          <label class="form-label" for="case-type">Case / Matter Type<span class="form-req">*</span></label>
+          <select class="form-select" id="case-type" onchange="handleOtherSel('case-type','case-type-other')">
+            <option value="">&#8212; Select Case Type &#8212;</option>
+            <optgroup label="Litigation"><option>Civil Litigation</option><option>Criminal Defense</option><option>Criminal Prosecution (Private Complainant)</option><option>Administrative Case</option><option>Special Proceedings</option></optgroup>
+            <optgroup label="Family Law"><option>Annulment / Declaration of Nullity</option><option>Legal Separation</option><option>Adoption</option><option>Custody and Support</option><option>Domestic Violence (VAWC)</option></optgroup>
+            <optgroup label="Corporate / Commercial"><option>Corporate &amp; Commercial Law</option><option>Mergers &amp; Acquisitions</option><option>Contract Drafting &amp; Review</option><option>Regulatory Compliance</option></optgroup>
+            <optgroup label="Property &amp; Real Estate"><option>Real Estate Transaction</option><option>Property Dispute / Ejectment</option><option>Land Title Registration</option></optgroup>
+            <optgroup label="Labor &amp; Employment"><option>Labor Dispute / NLRC Case</option><option>Illegal Dismissal</option><option>Wage &amp; Benefits Claims</option></optgroup>
+            <optgroup label="Other Areas"><option>Immigration</option><option>Intellectual Property</option><option>Estate Planning / Probate</option><option>Environmental Law</option><option>Tax Law / BIR Cases</option><option>Banking &amp; Finance</option><option>Data Privacy &amp; Cybercrime</option><option>Construction Law</option><option>General Legal Advice / Consultation</option><option>Other</option></optgroup>
+          </select>
+          <div class="other-field" id="case-type-other-wrap"><input class="form-input" id="case-type-other" placeholder="Specify case/matter type"></div>
+        </div>
+        <div class="form-group"><label class="form-label" for="case-desc">Description of Matter<span class="form-req">*</span></label><textarea class="form-textarea" id="case-desc" placeholder="Describe the legal matter, dispute, or services being engaged..."></textarea></div>
+        <div class="col-2">
+          <div class="form-group"><label class="form-label" for="docket-no">Docket / Case No.</label><input class="form-input" id="docket-no" type="text" placeholder="CV-2024-001"></div>
+          <div class="form-group"><label class="form-label" for="court-agency">Court / Agency</label><input class="form-input" id="court-agency" type="text" placeholder="RTC / NLRC / SEC"></div>
+        </div>
+        <div class="form-group"><label class="form-label" for="opposing-party">Opposing Party</label><input class="form-input" id="opposing-party" type="text" placeholder="Name of adverse party or respondent"></div>
+        <div class="form-group"><label class="form-label" for="related-cases">Related Cases</label><input class="form-input" id="related-cases" type="text" placeholder="Related case numbers or matters"></div>
+        <div class="col-2">
+          <div class="form-group"><label class="form-label" for="start-date">Engagement Start Date</label><input class="form-input" id="start-date" type="date"></div>
+          <div class="form-group"><label class="form-label" for="governing-law">Governing Law</label><input class="form-input" id="governing-law" type="text" value="Republic of the Philippines"></div>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="venue">Venue / City</label>
+          <select class="form-select" id="venue" onchange="handleOtherSel('venue','venue-other')">
+            <option value="">&#8212; Select Venue &#8212;</option>
+            <optgroup label="NCR"><option>Manila</option><option>Quezon City</option><option>Makati City</option><option>Pasig City</option><option>Mandaluyong City</option><option>Taguig City</option><option>Pasay City</option><option>Caloocan City</option><option>Para&ntilde;aque City</option></optgroup>
+            <optgroup label="Key Cities"><option>Cebu City</option><option>Davao City</option><option>Cagayan de Oro</option><option>Iloilo City</option><option>Bacolod City</option><option>Zamboanga City</option><option>General Santos City</option></optgroup>
+            <option>Other</option>
+          </select>
+          <div class="other-field" id="venue-other-wrap"><input class="form-input" id="venue-other" placeholder="Specify city/province"></div>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="currency">Currency</label>
+          <select class="form-select" id="currency"><option value="PHP">Philippine Peso (PHP &#8369;)</option><option value="USD">US Dollar (USD $)</option><option value="EUR">Euro (EUR &euro;)</option></select>
+        </div>
+      </div>
+      <button class="btn btn-primary btn-full" onclick="goToStep2()">Continue to Fees &amp; Clauses &#x2192;</button>
+    </div>
+
+    <!-- CLAUSE BUILDER Step 2 -->
+    <div class="view" id="view-clause-builder">
+      <div class="page-header">
+        <div class="badge badge-gold">Step 2 of 3</div>
+        <h1 class="page-title">Clause Builder</h1>
+        <div class="caption">Configure fees, payment structure, and contract clauses.</div>
+      </div>
+      <div class="steps"><div class="step-dot done"></div><div class="step-dot active"></div><div class="step-dot"></div></div>
+      <div class="card" style="margin-bottom:var(--sp3)">
+        <div class="clause-section-header"><div class="clause-num">1</div><h2 class="sec-title">Attorney's Fee Structure</h2></div>
+        <div class="form-group">
+          <label class="form-label" for="fee-type">Fee Arrangement<span class="form-req">*</span></label>
+          <select class="form-select" id="fee-type" onchange="updateFeeFields()">
+            <option value="">&#8212; Select Fee Type &#8212;</option>
+            <option value="fixed">Fixed / Lump Sum Fee</option><option value="hourly">Hourly Rate</option>
+            <option value="contingent">Contingency Fee</option><option value="hybrid">Hybrid (Fixed + Contingent)</option>
+            <option value="retainer">Monthly Retainer</option><option value="appearance">Per-Appearance Fee</option>
+          </select>
+        </div>
+        <div id="fee-fixed-fields" class="fee-fields" style="display:none"><div class="form-group"><label class="form-label" for="fixed-amount">Fixed Fee Amount</label><input class="form-input" id="fixed-amount" type="number" placeholder="50000" min="0"></div></div>
+        <div id="fee-hourly-fields" class="fee-fields" style="display:none">
+          <div class="col-2"><div class="form-group"><label class="form-label" for="hourly-rate">Hourly Rate</label><input class="form-input" id="hourly-rate" type="number" placeholder="3000" min="0"></div><div class="form-group"><label class="form-label" for="hourly-estimate">Est. Hours</label><input class="form-input" id="hourly-estimate" type="number" placeholder="20" min="0"></div></div>
+          <div class="form-group"><label class="form-label" for="billing-period">Billing Period</label><select class="form-select" id="billing-period"><option>Monthly (billing statement every month)</option><option>Bi-monthly</option><option>Upon completion</option><option>Upon request of CLIENT</option></select></div>
+        </div>
+        <div id="fee-contingent-fields" class="fee-fields" style="display:none">
+          <div class="col-2"><div class="form-group"><label class="form-label" for="contingent-pct">Contingency %</label><input class="form-input" id="contingent-pct" type="number" placeholder="20" min="1" max="50"></div><div class="form-group"><label class="form-label" for="contingent-basis">Basis</label><select class="form-select" id="contingent-basis"><option>Total award or judgment amount</option><option>Net recovery after costs</option><option>Settlement amount</option><option>Appraised value of property recovered</option></select></div></div>
+          <div class="form-group"><label class="form-label" for="no-recovery">If No Recovery</label><select class="form-select" id="no-recovery"><option value="no-fee">No professional fee (pure contingency)</option><option value="costs-only">CLIENT pays costs only</option><option value="reduced">Reduced fee as agreed</option></select></div>
+        </div>
+        <div id="fee-hybrid-fields" class="fee-fields" style="display:none"><div class="col-2"><div class="form-group"><label class="form-label" for="hybrid-fixed">Fixed Portion</label><input class="form-input" id="hybrid-fixed" type="number" placeholder="30000" min="0"></div><div class="form-group"><label class="form-label" for="hybrid-pct">Contingent %</label><input class="form-input" id="hybrid-pct" type="number" placeholder="15" min="1" max="50"></div></div></div>
+        <div id="fee-retainer-fields" class="fee-fields" style="display:none">
+          <div class="col-2"><div class="form-group"><label class="form-label" for="retainer-amount">Monthly Retainer</label><input class="form-input" id="retainer-amount" type="number" placeholder="15000" min="0"></div><div class="form-group"><label class="form-label" for="retainer-duration">Duration</label><select class="form-select" id="retainer-duration"><option>Month-to-month (renewable)</option><option>3 months</option><option>6 months</option><option>12 months (1 year)</option><option>Indefinite until written termination</option></select></div></div>
+          <div class="form-group"><label class="form-label" for="retainer-day">Payment Due Day</label><input class="form-input" id="retainer-day" type="number" placeholder="5" min="1" max="31"></div>
+        </div>
+        <div id="fee-appearance-fields" class="fee-fields" style="display:none">
+          <div class="form-group"><label class="form-label" for="appearance-fee">Per-Appearance Fee</label><input class="form-input" id="appearance-fee" type="number" placeholder="5000" min="0"></div>
+          <div class="form-group"><label class="form-label" for="appearance-type">Appearance Type</label><select class="form-select" id="appearance-type"><option>Court hearing / trial</option><option>Administrative hearing</option><option>Mediation / conciliation session</option><option>Any formal proceeding</option></select></div>
+        </div>
+        <div class="toggle-row"><div class="toggle-info"><div class="toggle-label">VAT Applicable (12%)</div><div class="toggle-desc">COUNSEL is VAT-registered; 12% VAT per NIRC</div></div><label class="toggle-switch"><input type="checkbox" id="toggle-vat"><div class="toggle-track"></div><div class="toggle-thumb"></div></label></div>
+        <div class="toggle-row"><div class="toggle-info"><div class="toggle-label">Late Payment Penalty</div><div class="toggle-desc">Interest on overdue balances</div></div><label class="toggle-switch"><input type="checkbox" id="toggle-late-payment" onchange="toggleLateFields()"><div class="toggle-track"></div><div class="toggle-thumb"></div></label></div>
+        <div id="late-payment-fields" style="display:none;padding:var(--sp2) 0 0"><div class="col-2"><div class="form-group"><label class="form-label" for="late-pct">Interest (%/month)</label><input class="form-input" id="late-pct" type="number" placeholder="2" min="0.1" max="10" step="0.1"></div><div class="form-group"><label class="form-label" for="grace-period">Grace Period (days)</label><input class="form-input" id="grace-period" type="number" placeholder="5" min="0"></div></div></div>
+        <div class="form-group" style="margin-top:var(--sp2)"><label class="form-label" for="expenses-clause">Case Expenses / Costs</label><select class="form-select" id="expenses-clause"><option value="included">Included in fee above</option><option value="billed">Billed separately at actual cost (with receipts)</option><option value="advance">Advance deposit required; replenished by CLIENT</option><option value="split">Shared equally by both Parties</option></select></div>
+        <div class="form-group">
+          <label class="form-label" for="payment-method">Preferred Payment Method</label>
+          <select class="form-select" id="payment-method" onchange="onPaymentMethodChange()">
+            <option value="">&#8212; Select &#8212;</option><option>Bank Transfer (Wire / InstaPay / PESONet)</option>
+            <option>Check (Manager's or Personal Check)</option><option>Cash</option>
+            <option>GCash</option><option>Maya (PayMaya)</option><option>Other</option>
+          </select>
+          <div class="other-field" id="payment-method-other-wrap"><input class="form-input" id="payment-method-other" placeholder="Specify payment method"></div>
+        </div>
+        <div id="bank-details-group" style="display:none;background:var(--bg-input);border-radius:var(--r-sm);padding:var(--sp2);border:1px solid var(--border-subtle);margin-top:var(--sp1)">
+          <div style="font-size:var(--fs-sm);font-weight:700;color:var(--text-2);margin-bottom:var(--sp2);text-transform:uppercase;letter-spacing:.06em">Bank / Transfer Details</div>
+          <div class="form-group"><label class="form-label" for="bank-name">Bank Name</label><input class="form-input" id="bank-name" type="text" placeholder="BDO, BPI, Metrobank, UnionBank..."></div>
+          <div class="col-2">
+            <div class="form-group"><label class="form-label" for="bank-account-name">Account Name</label><input class="form-input" id="bank-account-name" type="text" placeholder="Account Name"></div>
+            <div class="form-group"><label class="form-label" for="bank-account-no">Account Number</label><input class="form-input" id="bank-account-no" type="text" placeholder="Account Number"></div>
+          </div>
+        </div>
+      </div>
+      <div class="card" style="margin-bottom:var(--sp3)">
+        <div class="clause-section-header"><div class="clause-num">2</div><h2 class="sec-title">Payment Schedule</h2></div>
+        <div id="payment-schedule-list"></div>
+        <button class="btn btn-ghost btn-sm" onclick="addPaymentRow()" style="margin-top:var(--sp1)">+ Add Payment Milestone</button>
+      </div>
+      <div class="card" style="margin-bottom:var(--sp3)">
+        <div class="clause-section-header"><div class="clause-num">3</div><h2 class="sec-title">Scope of Representation</h2></div>
+        <div class="form-group"><label class="form-label" for="scope-text">Included Legal Services<span class="form-req">*</span></label><textarea class="form-textarea" id="scope-text" style="min-height:112px" placeholder="Describe all legal services included: advice, drafting, court appearances, specific courts/agencies covered..."></textarea></div>
+        <div class="form-group"><label class="form-label" for="exclusions-text">Exclusions / Limitations</label><textarea class="form-textarea" id="exclusions-text" placeholder="Services NOT included (e.g., appellate proceedings, execution of judgment, title registration)..."></textarea></div>
+        <div style="margin-top:var(--sp2)">
+          <div style="font-size:var(--fs-sm);font-weight:700;color:var(--text-2);margin-bottom:var(--sp1);text-transform:uppercase;letter-spacing:.06em">Exhibit Attachments</div>
+          <div class="toggle-row"><div class="toggle-info"><div class="toggle-label">Annex A &#8212; Fee Schedule</div><div class="toggle-desc">Detailed fee breakdown attachment</div></div><label class="toggle-switch"><input type="checkbox" id="annex-a"><div class="toggle-track"></div><div class="toggle-thumb"></div></label></div>
+          <div class="toggle-row"><div class="toggle-info"><div class="toggle-label">Annex B &#8212; Scope of Work</div><div class="toggle-desc">Detailed scope attachment</div></div><label class="toggle-switch"><input type="checkbox" id="annex-b"><div class="toggle-track"></div><div class="toggle-thumb"></div></label></div>
+          <div class="toggle-row"><div class="toggle-info"><div class="toggle-label">Annex C &#8212; Board Resolution / SPA</div><div class="toggle-desc">For corporate clients with authorized representative</div></div><label class="toggle-switch"><input type="checkbox" id="annex-c"><div class="toggle-track"></div><div class="toggle-thumb"></div></label></div>
+        </div>
+      </div>
+      <div class="card" style="margin-bottom:var(--sp3)">
+        <div class="clause-section-header"><div class="clause-num">4</div><h2 class="sec-title">Standard Clauses</h2></div>
+        <div class="toggle-row"><div class="toggle-info"><div class="toggle-label">Retainer Deposit &amp; Handling</div><div class="toggle-desc">Advance payment, application, and refund terms</div></div><label class="toggle-switch"><input type="checkbox" id="toggle-retainer" checked><div class="toggle-track"></div><div class="toggle-thumb"></div></label></div>
+        <div class="toggle-row"><div class="toggle-info"><div class="toggle-label">Attorney-Client Privilege &amp; Confidentiality</div><div class="toggle-desc">Non-disclosure; survives termination</div></div><label class="toggle-switch"><input type="checkbox" id="toggle-confidentiality" checked><div class="toggle-track"></div><div class="toggle-thumb"></div></label></div>
+        <div class="toggle-row"><div class="toggle-info"><div class="toggle-label">Termination of Engagement</div><div class="toggle-desc">Grounds, procedure, 15-day written notice</div></div><label class="toggle-switch"><input type="checkbox" id="toggle-termination" checked><div class="toggle-track"></div><div class="toggle-thumb"></div></label></div>
+        <div class="toggle-row"><div class="toggle-info"><div class="toggle-label">Conflict of Interest Declaration</div><div class="toggle-desc">Per CPRA Canon III</div></div><label class="toggle-switch"><input type="checkbox" id="toggle-conflict" checked><div class="toggle-track"></div><div class="toggle-thumb"></div></label></div>
+        <div class="toggle-row"><div class="toggle-info"><div class="toggle-label">No Guarantee of Outcome</div><div class="toggle-desc">COUNSEL cannot guarantee specific results</div></div><label class="toggle-switch"><input type="checkbox" id="toggle-no-guarantee" checked><div class="toggle-track"></div><div class="toggle-thumb"></div></label></div>
+        <div class="toggle-row"><div class="toggle-info"><div class="toggle-label">Client Cooperation Obligations</div><div class="toggle-desc">Client duty to provide documents and instructions</div></div><label class="toggle-switch"><input type="checkbox" id="toggle-cooperation" checked><div class="toggle-track"></div><div class="toggle-thumb"></div></label></div>
+        <div class="toggle-row"><div class="toggle-info"><div class="toggle-label">Attorney's Lien (Charging Lien)</div><div class="toggle-desc">Lien on documents and recovery for unpaid fees</div></div><label class="toggle-switch"><input type="checkbox" id="toggle-lien" checked><div class="toggle-track"></div><div class="toggle-thumb"></div></label></div>
+        <div class="toggle-row"><div class="toggle-info"><div class="toggle-label">Suspension for Non-Payment</div><div class="toggle-desc">Right to suspend work on overdue accounts</div></div><label class="toggle-switch"><input type="checkbox" id="toggle-suspension"><div class="toggle-track"></div><div class="toggle-thumb"></div></label></div>
+        <div class="toggle-row"><div class="toggle-info"><div class="toggle-label">File Handling &amp; Return of Documents</div><div class="toggle-desc">Return of originals; 5-year retention period</div></div><label class="toggle-switch"><input type="checkbox" id="toggle-files" checked><div class="toggle-track"></div><div class="toggle-thumb"></div></label></div>
+        <div class="toggle-row"><div class="toggle-info"><div class="toggle-label">Communication Protocol</div><div class="toggle-desc">Response times and preferred communication modes</div></div><label class="toggle-switch"><input type="checkbox" id="toggle-comms"><div class="toggle-track"></div><div class="toggle-thumb"></div></label></div>
+        <div class="toggle-row"><div class="toggle-info"><div class="toggle-label">Successor Counsel / Substitution</div><div class="toggle-desc">Procedure for change of counsel</div></div><label class="toggle-switch"><input type="checkbox" id="toggle-successor"><div class="toggle-track"></div><div class="toggle-thumb"></div></label></div>
+        <div class="toggle-row"><div class="toggle-info"><div class="toggle-label">Billing Dispute Resolution</div><div class="toggle-desc">IBP referral before judicial action</div></div><label class="toggle-switch"><input type="checkbox" id="toggle-billing-dispute"><div class="toggle-track"></div><div class="toggle-thumb"></div></label></div>
+        <div class="toggle-row"><div class="toggle-info"><div class="toggle-label">Force Majeure</div><div class="toggle-desc">Events beyond either party's reasonable control</div></div><label class="toggle-switch"><input type="checkbox" id="toggle-force"><div class="toggle-track"></div><div class="toggle-thumb"></div></label></div>
+      </div>
+      <div class="card" style="margin-bottom:var(--sp3)">
+        <div class="clause-section-header"><div class="clause-num">5</div><h2 class="sec-title">Regulatory Compliance Clauses</h2></div>
+        <div class="toggle-row"><div class="toggle-info"><div class="toggle-label">Data Privacy Act &#8212; RA 10173</div><div class="toggle-desc">Personal data handling &amp; NPC compliance</div></div><label class="toggle-switch"><input type="checkbox" id="toggle-dpa" checked><div class="toggle-track"></div><div class="toggle-thumb"></div></label></div>
+        <div class="toggle-row"><div class="toggle-info"><div class="toggle-label">Anti-Money Laundering &#8212; RA 9160</div><div class="toggle-desc">KYC obligations and STR compliance</div></div><label class="toggle-switch"><input type="checkbox" id="toggle-amla" checked><div class="toggle-track"></div><div class="toggle-thumb"></div></label></div>
+="toggle-thumb"></div></label></div>
+        <div class="toggle-row"><div class="toggle-info"><div class="toggle-label">Electronic Signatures — RA 8792</div><div class="toggle-desc">Validity of e-signatures and digital documents</div></div><label class="toggle-switch"><input type="checkbox" id="toggle-esign"><div class="toggle-track"></div><div class="toggle-thumb"></div></label></div>
+      </div>
+
+      <div class="card" style="margin-bottom:var(--sp3)">
+        <div class="clause-section-header"><div class="clause-num">6</div><h2 class="sec-title">Dispute Resolution</h2></div>
+        <div class="form-group">
+          <label class="form-label" for="dispute-mode">Dispute Resolution Mode</label>
+          <select class="form-select" id="dispute-mode">
+            <option value="litigation">Court Litigation (Regular Courts)</option>
+            <option value="arbitration">Arbitration under RA 9285 (ADR Act)</option>
+            <option value="mediation">Court-Annexed or Independent Mediation</option>
+            <option value="adr-first">ADR First, then Litigation if unresolved</option>
+            <option value="ciac">CIAC Arbitration (EO 1008 — Construction)</option>
+            <option value="ibp">IBP Arbitration / Mediation</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="card" style="margin-bottom:var(--sp3)">
+        <div class="clause-section-header"><div class="clause-num">7</div><h2 class="sec-title">Additional Terms</h2></div>
+        <div class="form-group"><label class="form-label" for="additional-terms">Custom / Additional Terms</label><textarea class="form-textarea" id="additional-terms" style="min-height:112px" placeholder="Any additional terms, conditions, or special arrangements not covered above..."></textarea></div>
+      </div>
+
+      <div class="btn-row" style="margin-bottom:var(--sp3)">
+        <button class="btn btn-ghost" onclick="switchView('new-contract')" style="flex:1">← Back</button>
+        <button class="btn btn-primary" onclick="goToReview()" style="flex:2">Review Contract →</button>
+      </div>
+    </div>
+
+    <!-- REVIEW & GENERATE — Step 3 -->
+    <div class="view" id="view-review">
+      <div class="page-header">
+        <div class="badge badge-gold">Step 3 of 3</div>
+        <h1 class="page-title">Review & Generate</h1>
+        <div class="caption">Confirm details and generate your formatted contract.</div>
+      </div>
+      <div class="steps"><div class="step-dot done"></div><div class="step-dot done"></div><div class="step-dot active"></div></div>
+
+      <div class="card" style="margin-bottom:var(--sp3);border-color:rgba(59,130,246,.3);background:rgba(59,130,246,.04)">
+        <div style="display:flex;gap:var(--sp1);align-items:flex-start;margin-bottom:var(--sp2)">
+          <span style="font-size:20px">⚠️</span>
+          <div>
+            <div style="font-weight:700;color:var(--text-1);margin-bottom:4px">Legal Disclaimer</div>
+            <div class="caption">LexDraft PH generates a structured engagement contract template based on your inputs. This document is a starting point only. Review all terms carefully before execution. This system does not provide legal advice and assumes no liability. The practitioner is solely responsible for the accuracy and legal effect of the generated document.</div>
+          </div>
+        </div>
+        <div class="checkbox-row">
+          <input type="checkbox" class="checkbox-input" id="disclaimer-ack">
+          <label class="checkbox-label" for="disclaimer-ack">I am a licensed legal professional and I acknowledge this is a template document. I take full responsibility for reviewing and adapting this contract before execution. This tool does not substitute for professional legal judgment.</label>
+        </div>
+      </div>
+
+      <div id="action-bar" style="display:flex;gap:var(--sp1);flex-wrap:wrap;margin-bottom:var(--sp3)">
+        <button class="btn btn-primary" onclick="generateContract()">⚡ Generate Contract</button>
+        <button class="btn btn-ghost btn-sm" onclick="switchView('clause-builder')">← Edit Clauses</button>
+        <button class="btn btn-ghost btn-sm" onclick="switchView('new-contract')">← Edit Parties</button>
+      </div>
+
+      <div id="contract-output-wrap" style="display:none">
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:var(--sp2)">
+          <div><div class="sec-title">Generated Contract</div><div class="caption" id="output-meta">—</div></div>
+          <span class="badge badge-green" id="output-version-badge">—</span>
+        </div>
+        <div id="contract-preview-frame"></div>
+        <div class="btn-row">
+          <button class="btn btn-primary" onclick="downloadHTML()">⬇ Download HTML</button>
+          <button class="btn btn-secondary" onclick="exportPDF()">📄 Print / PDF</button>
+          <button class="btn btn-ghost" onclick="copyToClipboard()">📋 Copy Text</button>
+        </div>
+        <div class="btn-row" style="margin-top:var(--sp1)">
+          <button class="btn btn-ghost btn-sm" onclick="saveDraft()">💾 Save Draft</button>
+          <button class="btn btn-ghost btn-sm" onclick="downloadTxt()">📝 Download .txt</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- REVISION LOG -->
+    <div class="view" id="view-revision-log">
+      <div class="page-header">
+        <h1 class="page-title">Revision Log</h1>
+        <div class="caption">History of all generated contracts and saved drafts.</div>
+      </div>
+      <div class="search-row">
+        <input class="search-input" id="log-search" type="text" placeholder="Search by title, version, or client..." oninput="filterLog()">
+        <button class="btn btn-danger btn-sm" onclick="clearAllLogs()">Clear All</button>
+      </div>
+      <div id="log-container">
+        <div class="empty-state"><div class="empty-icon">📋</div><div style="font-size:var(--fs-md);font-weight:600;color:var(--text-2);margin-bottom:4px">No revisions yet</div><div class="caption">Generated contracts appear here</div></div>
+      </div>
+    </div>
+
+    <!-- SETTINGS -->
+    <div class="view" id="view-settings">
+      <div class="page-header">
+        <h1 class="page-title">Settings</h1>
+        <div class="caption">Manage your profile, data, and app preferences.</div>
+      </div>
+      <div class="settings-section">
+        <div class="settings-section-title">Lawyer / Firm Profile</div>
+        <div class="card" style="padding:var(--sp2);margin-bottom:var(--sp1)">
+          <div class="form-group"><label class="form-label" for="s-atty-name">Full Name with Title</label><input class="form-input" id="s-atty-name" type="text" placeholder="Atty. Full Name"></div>
+          <div class="form-group"><label class="form-label" for="s-atty-firm">Firm Name</label><input class="form-input" id="s-atty-firm" type="text" placeholder="Law Firm Name"></div>
+          <div class="col-2">
+            <div class="form-group"><label class="form-label" for="s-atty-ibp">IBP No.</label><input class="form-input" id="s-atty-ibp" type="text" placeholder="IBP No."></div>
+            <div class="form-group"><label class="form-label" for="s-atty-roll">Roll No.</label><input class="form-input" id="s-atty-roll" type="text" placeholder="Roll No."></div>
+          </div>
+          <div class="form-group"><label class="form-label" for="s-atty-mcle">MCLE Compliance No.</label><input class="form-input" id="s-atty-mcle" type="text" placeholder="MCLE Compliance No."></div>
+          <button class="btn btn-primary btn-sm" onclick="saveProfile()">Save Profile</button>
+        </div>
+      </div>
+      <div class="settings-section">
+        <div class="settings-section-title">Data Management</div>
+        <div class="settings-item" onclick="exportData()"><span class="settings-item-label">Export All Data (JSON)</span><span class="settings-item-value">→</span></div>
+        <div class="settings-item" onclick="document.getElementById('import-file').click()"><span class="settings-item-label">Import Data (JSON)</span><span class="settings-item-value">→</span></div>
+        <input type="file" id="import-file" accept=".json" style="display:none" onchange="importData(event)">
+        <div class="settings-item" onclick="clearAllData()"><span class="settings-item-label" style="color:var(--red)">Clear All Local Data</span><span class="settings-item-value">⚠</span></div>
+      </div>
+      <div class="settings-section">
+        <div class="settings-section-title">PWA</div>
+        <div class="settings-item" id="pwa-install-row" onclick="triggerInstall()" style="display:none"><span class="settings-item-label">Install App to Home Screen</span><span class="settings-item-value">Install</span></div>
+        <div class="settings-item"><span class="settings-item-label">Offline Status</span><span class="settings-item-value" id="offline-status">Online</span></div>
+      </div>
+      <div class="settings-section">
+        <div class="settings-section-title">About</div>
+        <div class="card" style="padding:var(--sp2)">
+          <div style="font-family:var(--font-display);font-size:var(--fs-lg);font-weight:700;color:var(--text-1);margin-bottom:4px">LexDraft PH</div>
+          <div class="caption">Philippine Legal Engagement Contract Generator<br>Version 2.0.0 · 2026 Compliant · CPRA 2023 Ready<br>RA 9285 · RA 10173 · RA 8792 · AMLA RA 9160</div>
+          <div class="divider"></div>
+          <div class="caption">Built for Philippine legal professionals. All data stored locally. Nothing is transmitted to external servers. Fully functional offline after first load.</div>
+        </div>
+      </div>
+    </div>
+
+  </main>
+
+  <nav class="bottom-nav" role="navigation" aria-label="Main navigation">
+    <button class="nav-item active" data-view="dashboard" onclick="switchView('dashboard')" aria-label="Dashboard"><div class="nav-icon-wrap"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></svg></div><span>Home</span></button>
+    <button class="nav-item" data-view="new-contract" onclick="switchView('new-contract')" aria-label="New Contract"><div class="nav-icon-wrap"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V8l-6-6zm-1 7V3.5L18.5 9H13zM11 17H7v-2h4v2zm6-4H7v-2h10v2z"/></svg></div><span>New</span></button>
+    <button class="nav-item" data-view="clause-builder" onclick="switchView('clause-builder')" aria-label="Clause Builder"><div class="nav-icon-wrap"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16v2H4zm0 5h16v2H4zm0 5h16v2H4z"/></svg></div><span>Clauses</span></button>
+    <button class="nav-item" data-view="revision-log" onclick="switchView('revision-log')" aria-label="Revision Log"><div class="nav-icon-wrap"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M13 3a9 9 0 0 0-9 9H1l3.89 3.89.07.14L9 12H6c0-3.87 3.13-7 7-7s7 3.13 7 7-3.13 7-7 7c-1.93 0-3.68-.79-4.94-2.06l-1.42 1.42A8.954 8.954 0 0 0 13 21a9 9 0 0 0 0-18zm-1 5v5l4.28 2.54.72-1.21-3.5-2.08V8H12z"/></svg></div><span>Log</span></button>
+    <button class="nav-item" data-view="settings" onclick="switchView('settings')" aria-label="Settings"><div class="nav-icon-wrap"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M19.14 12.94c.04-.3.06-.61.06-.94 0-.32-.02-.64-.07-.94l2.03-1.58c.18-.14.23-.41.12-.61l-1.92-3.32c-.12-.22-.37-.29-.59-.22l-2.39.96c-.5-.38-1.03-.7-1.62-.94l-.36-2.54c-.04-.24-.24-.41-.48-.41h-3.84c-.24 0-.43.17-.47.41l-.36 2.54c-.59.24-1.13.57-1.62.94l-2.39-.96c-.22-.08-.47 0-.59.22L2.74 8.87c-.12.21-.08.47.12.61l2.03 1.58c-.05.3-.09.63-.09.94s.02.64.07.94l-2.03 1.58c-.18.14-.23.41-.12.61l1.92 3.32c.12.22.37.29.59.22l2.39-.96c.5.38 1.03.7 1.62.94l.36 2.54c.05.24.24.41.48.41h3.84c.24 0 .44-.17.47-.41l.36-2.54c.59-.24 1.13-.56 1.62-.94l2.39.96c.22.08.47 0 .59-.22l1.92-3.32c.12-.22.07-.47-.12-.61l-2.01-1.58zM12 15.6c-1.98 0-3.6-1.62-3.6-3.6s1.62-3.6 3.6-3.6 3.6 1.62 3.6 3.6-1.62 3.6-3.6 3.6z"/></svg></div><span>Settings</span></button>
+  </nav>
+</div>
+
+<script>
+// PWA
+(function(){const m={name:"LexDraft PH",short_name:"LexDraft PH",start_url:"/",display:"standalone",background_color:"#0A0F1E",theme_color:"#0A0F1E",icons:[{src:"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'%3E%3Crect width='192' height='192' fill='%230A0F1E'/%3E%3Cpath d='M40 24h112v144H40z' fill='%23B49448' opacity='.2'/%3E%3Cpath d='M56 40h80v8H56zm0 16h80v6H56zm0 12h80v6H56zm0 16h56v6H56z' fill='%23B49448'/%3E%3C/svg%3E",sizes:"192x192",type:"image/svg+xml"}]};const b=new Blob([JSON.stringify(m)],{type:'application/json'});const l=document.createElement('link');l.rel='manifest';l.href=URL.createObjectURL(b);document.head.appendChild(l);})();
+if('serviceWorker' in navigator){const sw=`const C='lx2';self.addEventListener('install',e=>self.skipWaiting());self.addEventListener('activate',e=>e.waitUntil(clients.claim()));self.addEventListener('fetch',e=>e.respondWith(caches.match(e.request).then(r=>r||fetch(e.request).catch(()=>new Response('Offline',{headers:{'Content-Type':'text/html'}})))))`;navigator.serviceWorker.register(URL.createObjectURL(new Blob([sw],{type:'application/javascript'}))).catch(()=>{});}
+
+let deferredPrompt=null;
+window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredPrompt=e;document.getElementById('install-banner').classList.add('visible');const r=document.getElementById('pwa-install-row');if(r)r.style.display='flex';});
+document.getElementById('install-btn').addEventListener('click',triggerInstall);
+document.getElementById('install-dismiss').addEventListener('click',()=>document.getElementById('install-banner').classList.remove('visible'));
+function triggerInstall(){if(deferredPrompt){deferredPrompt.prompt();deferredPrompt.userChoice.then(()=>{deferredPrompt=null;document.getElementById('install-banner').classList.remove('visible');});}}
+function updateOnlineStatus(){const e=document.getElementById('offline-status');if(e)e.textContent=navigator.onLine?'Online':'Offline';}
+window.addEventListener('online',updateOnlineStatus);window.addEventListener('offline',updateOnlineStatus);
+
+const LS_PROFILE='lx2_profile',LS_DRAFTS='lx2_drafts',LS_LOG='lx2_log';
+
+function showToast(msg,dur=2600){const t=document.getElementById('toast');t.textContent=msg;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),dur);}
+
+function switchView(id){
+  document.querySelectorAll('.view').forEach(v=>v.classList.remove('active'));
+  document.querySelectorAll('.nav-item').forEach(n=>n.classList.remove('active'));
+  const v=document.getElementById('view-'+id);if(v)v.classList.add('active');
+  const n=document.querySelector(`.nav-item[data-view="${id}"]`);if(n)n.classList.add('active');
+  document.getElementById('page-content').scrollTop=0;
+  if(id==='dashboard')refreshDashboard();
+  if(id==='revision-log')renderLog();
+  if(id==='settings')loadSettingsProfile();
+}
+
+function handleOtherSel(selId,baseId){
+  const sel=document.getElementById(selId);const wrap=document.getElementById(baseId+'-wrap');
+  if(sel&&wrap)wrap.classList[sel.value==='Other'?'add':'remove']('visible');
+}
+
+function onClientTypeChange(){
+  const sel=document.getElementById('client-type');
+  const rep=document.getElementById('rep-group');
+  const corp=['Corporation','Partnership','Sole Proprietorship','Government Entity','Non-Profit Organization','Estate'];
+  if(rep)rep.style.display=corp.includes(sel.value)?'block':'none';
+  handleOtherSel('client-type','client-type-other');
+}
+
+function onPaymentMethodChange(){
+  handleOtherSel('payment-method','payment-method-other');
+  const sel=document.getElementById('payment-method');
+  const bank=document.getElementById('bank-details-group');
+  if(bank)bank.style.display=sel.value==='Bank Transfer (Wire / InstaPay / PESONet)'?'block':'none';
+}
+
+function updateFeeFields(){
+  const t=document.getElementById('fee-type').value;
+  document.querySelectorAll('.fee-fields').forEach(f=>f.style.display='none');
+  const m={fixed:'fee-fixed-fields',hourly:'fee-hourly-fields',contingent:'fee-contingent-fields',hybrid:'fee-hybrid-fields',retainer:'fee-retainer-fields',appearance:'fee-appearance-fields'};
+  if(m[t])document.getElementById(m[t]).style.display='block';
+}
+
+function toggleLateFields(){
+  document.getElementById('late-payment-fields').style.display=document.getElementById('toggle-late-payment').checked?'block':'none';
+}
+
+let paymentRows=[];
+function addPaymentRow(ms='',amt='',note=''){
+  const id=Date.now()+Math.random();paymentRows.push(id);
+  const list=document.getElementById('payment-schedule-list');
+  const div=document.createElement('div');div.id='sched-'+id;div.className='schedule-row-wrap';
+  div.innerHTML=`<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:var(--sp1)"><span style="font-size:var(--fs-sm);font-weight:700;color:var(--text-2)">Payment Milestone</span><button class="schedule-remove" onclick="removePaymentRow(${id})">×</button></div><div class="form-group" style="margin-bottom:var(--sp1)"><label class="form-label">Description</label><input class="form-input" type="text" id="sched-ms-${id}" placeholder="e.g. Upon signing of this Agreement" value="${ms}"></div><div class="col-2"><div class="form-group" style="margin-bottom:0"><label class="form-label">Amount</label><input class="form-input" type="number" id="sched-amt-${id}" placeholder="0" value="${amt}" min="0"></div><div class="form-group" style="margin-bottom:0"><label class="form-label">Due / Condition</label><input class="form-input" type="text" id="sched-note-${id}" placeholder="Within 5 days / upon filing" value="${note}"></div></div>`;
+  list.appendChild(div);
+}
+function removePaymentRow(id){const e=document.getElementById('sched-'+id);if(e)e.remove();paymentRows=paymentRows.filter(r=>r!=id);}
+function getPS(){return paymentRows.map(id=>{const m=document.getElementById('sched-ms-'+id),a=document.getElementById('sched-amt-'+id),n=document.getElementById('sched-note-'+id);return m?{milestone:m.value,amount:a?a.value:'',note:n?n.value:''}:null;}).filter(Boolean);}
+
+function goToStep2(){
+  const req=[{id:'atty-name',l:"Counsel's name"},{id:'client-name',l:"Client's name"},{id:'case-type',l:"Case type"}];
+  const errs=req.filter(f=>{const e=document.getElementById(f.id);return e&&!e.value.trim();});
+  if(errs.length){errs.forEach(f=>{const e=document.getElementById(f.id);e.classList.add('error');e.addEventListener('input',()=>e.classList.remove('error'),{once:true});});showToast('⚠ Required: '+errs.map(f=>f.l).join(', '));return;}
+  switchView('clause-builder');
+}
+function goToReview(){switchView('review');}
+
+function gv(id){const e=document.getElementById(id);return e?e.value.trim():'';}
+function gc(id){const e=document.getElementById(id);return e?e.checked:false;}
+function gov(selId,othId){const v=gv(selId);return v==='Other'?gv(othId):v;}
+
+function collect(){
+  return {
+    attyName:gv('atty-name'),attyFirm:gv('atty-firm'),attyAddress:gv('atty-address'),
+    attyIBP:gv('atty-ibp'),attyIBPChapter:gv('atty-ibp-chapter'),attyPTR:gv('atty-ptr'),
+    attyRoll:gv('atty-roll'),attyMCLE:gv('atty-mcle'),attyEmail:gv('atty-email'),
+    attyContact:gv('atty-contact'),attyVAT:gv('atty-vat'),
+    clientName:gv('client-name'),clientType:gov('client-type','client-type-other'),
+    clientNationality:gv('client-nationality'),clientCivilStatus:gv('client-civil-status'),
+    clientAddress:gv('client-address'),clientEmail:gv('client-email'),clientContact:gv('client-contact'),
+    clientTIN:gv('client-tin'),clientIDType:gv('client-id-type'),clientIDNo:gv('client-id-no'),
+    clientCTC:gv('client-ctc'),
+    repName:gv('rep-name'),repDesignation:gv('rep-designation'),repAuthDoc:gv('rep-auth-doc'),
+    contractTitle:gv('contract-title'),caseType:gov('case-type','case-type-other'),
+    caseDesc:gv('case-desc'),docketNo:gv('docket-no'),courtAgency:gv('court-agency'),
+    opposingParty:gv('opposing-party'),relatedCases:gv('related-cases'),
+    startDate:gv('start-date'),governingLaw:gv('governing-law'),
+    venue:gov('venue','venue-other'),currency:gv('currency'),
+    feeType:gv('fee-type'),fixedAmount:gv('fixed-amount'),
+    hourlyRate:gv('hourly-rate'),hourlyEstimate:gv('hourly-estimate'),billingPeriod:gv('billing-period'),
+    contingentPct:gv('contingent-pct'),contingentBasis:gv('contingent-basis'),noRecovery:gv('no-recovery'),
+    hybridFixed:gv('hybrid-fixed'),hybridPct:gv('hybrid-pct'),
+    retainerAmount:gv('retainer-amount'),retainerDuration:gv('retainer-duration'),retainerDay:gv('retainer-day'),
+    appearanceFee:gv('appearance-fee'),appearanceType:gv('appearance-type'),
+    toggleVAT:gc('toggle-vat'),toggleLate:gc('toggle-late-payment'),
+    latePct:gv('late-pct'),gracePeriod:gv('grace-period'),
+    expensesClause:gv('expenses-clause'),
+    paymentMethod:gov('payment-method','payment-method-other'),
+    bankName:gv('bank-name'),bankAccountName:gv('bank-account-name'),bankAccountNo:gv('bank-account-no'),
+    paymentSchedule:getPS(),
+    scopeText:gv('scope-text'),exclusionsText:gv('exclusions-text'),
+    annexA:gc('annex-a'),annexB:gc('annex-b'),annexC:gc('annex-c'),
+    tRetainer:gc('toggle-retainer'),tConf:gc('toggle-confidentiality'),
+    tTerm:gc('toggle-termination'),tConflict:gc('toggle-conflict'),
+    tNoGuarantee:gc('toggle-no-guarantee'),tCooperation:gc('toggle-cooperation'),
+    tLien:gc('toggle-lien'),tSuspension:gc('toggle-suspension'),
+    tFiles:gc('toggle-files'),tComms:gc('toggle-comms'),
+    tSuccessor:gc('toggle-successor'),tBillDisp:gc('toggle-billing-dispute'),
+    tForce:gc('toggle-force'),
+    tDPA:gc('toggle-dpa'),tAMLA:gc('toggle-amla'),tESign:gc('toggle-esign'),
+    disputeMode:gv('dispute-mode'),additionalTerms:gv('additional-terms'),
+  };
+}
+
+function getLog(){try{return JSON.parse(localStorage.getItem(LS_LOG)||'[]');}catch{return[];}}
+function getDrafts(){try{return JSON.parse(localStorage.getItem(LS_DRAFTS)||'[]');}catch{return[];}}
+function getProfile(){try{return JSON.parse(localStorage.getItem(LS_PROFILE)||'{}');}catch{return{};}};
+
+function nextVer(){const c=getLog().length+1,n=new Date();return `V${String(c).padStart(3,'0')}-${n.getFullYear()}${String(n.getMonth()+1).padStart(2,'0')}${String(n.getDate()).padStart(2,'0')}`;}
+
+function fp(v,cur){const n=parseFloat(v);if(isNaN(n)||!v)return'[AMOUNT]';const s={PHP:'₱',USD:'$',EUR:'€'}[cur||'PHP']||'₱';return `${cur||'PHP'} ${s}${n.toLocaleString('en-PH',{minimumFractionDigits:2,maximumFractionDigits:2})}`;}
+function fd(d){return d?new Date(d+'T00:00:00').toLocaleDateString('en-PH',{year:'numeric',month:'long',day:'numeric'}):'[DATE]';}
+function esc(s){return (s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
+
+function buildFeeBody(d){
+  const cur=d.currency||'PHP';let body='';
+  if(d.feeType==='fixed') body=`The CLIENT agrees to pay COUNSEL a fixed professional fee of <strong>${fp(d.fixedAmount,cur)}</strong> for all services described in this Agreement.`;
+  else if(d.feeType==='hourly') body=`The CLIENT agrees to compensate COUNSEL at <strong>${fp(d.hourlyRate,cur)} per hour</strong> of legal service rendered. Billing shall occur ${esc(d.billingPeriod)||'monthly'}. Estimated engagement: approximately <strong>${d.hourlyEstimate||'[TBD]'} hours</strong>. COUNSEL shall maintain accurate time records and provide detailed billing statements.`;
+  else if(d.feeType==='contingent'){const nm={'no-fee':'No professional fee shall be due. However, the CLIENT remains liable for all costs and expenses actually incurred.','costs-only':'The CLIENT shall pay all costs and disbursements incurred by COUNSEL, but no professional fee shall be charged.','reduced':'The Parties shall negotiate in good faith to determine a reduced fee based on work performed.'};body=`COUNSEL shall receive <strong>${d.contingentPct||'[__]'}%</strong> of the <strong>${esc(d.contingentBasis)||'total award or judgment amount'}</strong> as professional fees, payable upon successful resolution only. If no favorable outcome is achieved: ${nm[d.noRecovery]||nm['no-fee']}`;}
+  else if(d.feeType==='hybrid') body=`The CLIENT agrees to pay: (a) a fixed engagement fee of <strong>${fp(d.hybridFixed,cur)}</strong>, payable upon signing; and (b) a contingency fee of <strong>${d.hybridPct||'[__]'}%</strong> of the total amount recovered or awarded, payable upon resolution.`;
+  else if(d.feeType==='retainer') body=`The CLIENT agrees to pay a monthly retainer of <strong>${fp(d.retainerAmount,cur)}</strong> on a <em>${esc(d.retainerDuration)||'month-to-month'}</em> basis. Payment is due on or before the <strong>${d.retainerDay||'5th'}</strong> day of each month. Non-payment of two (2) or more consecutive retainers is grounds for termination.`;
+  else if(d.feeType==='appearance') body=`The CLIENT agrees to pay <strong>${fp(d.appearanceFee,cur)} per appearance</strong> for each <em>${esc(d.appearanceType)||'court hearing or formal proceeding'}</em> attended by COUNSEL, billed immediately after each proceeding.`;
+  else body='[The fee arrangement shall be as separately agreed in writing by the Parties prior to commencement of services.]';
+
+  const em={'included':'Costs and litigation expenses are included in the Professional Fee stated above.','billed':'Costs, filing fees, and disbursements shall be billed separately to the CLIENT at actual cost, with receipts.','advance':'The CLIENT shall deposit an advance for costs. COUNSEL shall account for all disbursements and request replenishment as needed.','split':'Case expenses shall be shared equally by both Parties unless otherwise agreed in writing.'};
+  body+=` ${em[d.expensesClause]||''}`;
+  if(d.toggleVAT) body+=` <em>All fees are exclusive of 12% VAT as required under the NIRC (VAT Reg. No.: ${esc(d.attyVAT)||'[VAT Reg. No.]'}).</em>`;
+  if(d.toggleLate&&d.latePct) body+=` Overdue balances shall bear interest at <strong>${d.latePct}% per month</strong>${d.gracePeriod?`, after a grace period of ${d.gracePeriod} days`:''}.`;
+  if(d.paymentMethod) body+=`<br><br><strong>Payment Mode:</strong> ${esc(d.paymentMethod)}.`;
+  if(d.paymentMethod==='Bank Transfer (Wire / InstaPay / PESONet)'&&d.bankName) body+=`<br><strong>Bank Details:</strong> ${esc(d.bankName)} | Account Name: ${esc(d.bankAccountName)||'[Name]'} | Account No.: ${esc(d.bankAccountNo)||'[Number]'}`;
+  return `<p>${body}</p>`;
+}
+
+function buildScheduleHTML(d){
+  if(!d.paymentSchedule||!d.paymentSchedule.length)return'';
+  const cur=d.currency||'PHP';
+  const rows=d.paymentSchedule.map((p,i)=>`<tr><td style="padding:6px 10px;border:1px solid #ddd;font-weight:700">${i+1}</td><td style="padding:6px 10px;border:1px solid #ddd">${esc(p.milestone)||'[Milestone]'}</td><td style="padding:6px 10px;border:1px solid #ddd;white-space:nowrap;font-weight:600">${fp(p.amount,cur)}</td><td style="padding:6px 10px;border:1px solid #ddd;color:#555">${esc(p.note)||'—'}</td></tr>`).join('');
+  return `<p>The Parties agree to the following payment schedule:</p><table style="width:100%;border-collapse:collapse;font-size:10pt;margin:10px 0"><thead><tr style="background:#f5f0e8"><th style="padding:8px 10px;border:1px solid #ddd;text-align:left">#</th><th style="padding:8px 10px;border:1px solid #ddd;text-align:left">Milestone</th><th style="padding:8px 10px;border:1px solid #ddd;text-align:left">Amount</th><th style="padding:8px 10px;border:1px solid #ddd;text-align:left">Due / Condition</th></tr></thead><tbody>${rows}</tbody></table>`;
+}
+
+function buildOptClauses(d){
+  const c=[];
+  if(d.tRetainer)c.push(['Retainer Deposit','A retainer advance shall be paid prior to commencement of services. COUNSEL shall maintain proper accounting of all deductions and shall not commingle CLIENT funds with COUNSEL\'s own funds. Any unused balance upon termination shall be returned within thirty (30) days, less outstanding fees or costs.']);
+  if(d.tConf)c.push(['Attorney-Client Privilege and Confidentiality','All communications and disclosures made by the CLIENT to COUNSEL in connection with this engagement are protected by the attorney-client privilege and shall be strictly confidential. COUNSEL shall not disclose any information to third parties without CLIENT\'s written consent, except as required by law, court order, or the CPRA. This obligation survives the termination of this Agreement.']);
+  if(d.tTerm)c.push(['Termination of Engagement','Either Party may terminate this Agreement upon fifteen (15) days\' prior written notice. Upon termination: (a) CLIENT shall pay all fees earned and costs incurred to the date of termination; (b) COUNSEL shall execute all documents necessary to complete withdrawal; (c) COUNSEL shall cooperate with successor counsel; and (d) COUNSEL shall return all CLIENT-owned original documents within thirty (30) days, subject to COUNSEL\'s legal lien for unpaid fees.']);
+  if(d.tConflict)c.push(['Conflict of Interest Declaration','COUNSEL represents that, as of the date of this Agreement, no conflict of interest exists that would prevent COUNSEL from representing CLIENT, and has made reasonable inquiry pursuant to the CPRA. If a conflict arises during the engagement, COUNSEL shall immediately notify CLIENT in writing and take such action as required by the CPRA, which may include withdrawal after proper notice.']);
+  if(d.tNoGuarantee)c.push(['No Guarantee of Outcome','CLIENT acknowledges that COUNSEL has made no representation guaranteeing any specific result. Legal proceedings involve inherent uncertainties, and outcomes depend on many factors beyond COUNSEL\'s control. COUNSEL shall exercise reasonable professional judgment and diligence but cannot guarantee a specific result.']);
+  if(d.tCooperation)c.push(['Client\'s Obligations and Cooperation','CLIENT shall: (a) promptly provide all information and documents reasonably required; (b) respond promptly to COUNSEL\'s requests; (c) notify COUNSEL of any material changes in facts or circumstances; (d) appear at hearings as required; (e) refrain from directly contacting opposing parties without COUNSEL\'s consent; and (f) pay all fees and costs when due. Failure to cooperate may affect the quality of representation and may be grounds for termination.']);
+  if(d.tLien)c.push(['Attorney\'s Lien','COUNSEL shall have a general lien on all documents, papers, and evidence of CLIENT in COUNSEL\'s possession, and a charging lien on all judgments, awards, and recoveries obtained in this engagement, as security for unpaid professional fees and costs. COUNSEL shall not be obligated to release any such items until all outstanding fees and costs are paid in full, unless ordered by a court of competent jurisdiction.']);
+  if(d.tSuspension)c.push(['Suspension of Services for Non-Payment','If CLIENT fails to pay any amount due within fifteen (15) days of the due date, COUNSEL may suspend legal services upon five (5) days\' written notice, subject to compliance with the Rules of Court regarding withdrawal. Suspension does not relieve CLIENT from liability for fees and costs incurred prior to suspension.']);
+  if(d.tFiles)c.push(['File Handling and Return of Documents','All original CLIENT documents remain the property of CLIENT. COUNSEL shall store CLIENT-related documents securely for five (5) years after conclusion of the engagement. Upon termination, COUNSEL shall, subject to any valid attorney\'s lien, return all original CLIENT documents within thirty (30) days of written request.']);
+  if(d.tComms)c.push(['Communication Protocol','COUNSEL shall keep CLIENT reasonably informed of all material developments and shall respond to CLIENT inquiries within forty-eight (48) business hours during regular business days (Monday–Friday, 9:00 AM–5:00 PM PST), unless circumstances require more urgent action. Urgent communications shall be addressed as the situation requires.']);
+  if(d.tSuccessor)c.push(['Successor Counsel and Substitution','In the event of COUNSEL\'s death, incapacity, suspension, or disbarment, this Agreement shall automatically terminate, and CLIENT may engage successor counsel. In the event CLIENT wishes to change counsel, CLIENT shall provide advance written notice and comply with the Rules of Court regarding substitution. Fees earned by COUNSEL to the date of termination remain due and payable.']);
+  if(d.tBillDisp)c.push(['Billing Dispute Resolution','Billing disputes shall first be addressed through good-faith discussion within thirty (30) days of written notice of dispute. If unresolved, either Party may refer the dispute to the IBP Commission on Bar Discipline for mediation or appropriate proceedings, before resorting to judicial action.']);
+  if(d.tForce)c.push(['Force Majeure','Neither Party shall be liable for delay or failure in performance arising from circumstances beyond that Party\'s reasonable control, including acts of God, typhoons, pandemics, declaration of national emergency, armed conflict, government-imposed restrictions, or failures of third-party infrastructure. The affected Party shall promptly notify the other and shall resume performance as soon as reasonably practicable.']);
+  if(d.tDPA)c.push(['Data Privacy — Republic Act No. 10173','The Parties shall handle personal data collected in connection with this engagement in accordance with the Data Privacy Act of 2012 (RA 10173) and NPC regulations. COUNSEL shall collect, use, and store CLIENT\'s personal data solely for the purpose of providing legal services under this Agreement, shall implement appropriate security measures, and shall not share such data with third parties except as necessary for performance of this Agreement, as required by law, or with CLIENT\'s written consent.']);
+  if(d.tAMLA)c.push(['Anti-Money Laundering Compliance — RA 9160 (as amended)','In accordance with the Anti-Money Laundering Act (RA 9160, as amended), COUNSEL shall conduct KYC verification as required. CLIENT represents that: (a) all funds used to pay fees are from legitimate sources; (b) CLIENT is not involved in money laundering or terrorism financing; and (c) CLIENT shall cooperate with COUNSEL\'s KYC and AML compliance obligations. Mandatory reporting to AMLC shall not constitute a breach of confidentiality to the extent required by law.']);
+  if(d.tESign)c.push(['Electronic Signatures — Republic Act No. 8792','Electronic signatures affixed to this Agreement or any document executed in connection herewith shall be legally valid, binding, and enforceable to the same extent as handwritten signatures, pursuant to the Electronic Commerce Act of 2000 (RA 8792). An electronically signed document transmitted via email or secure digital platform shall have the same legal effect as an original signed document, unless otherwise required by law or court.']);
+  return c;
+}
+
+function buildDisputeText(d){
+  const v=esc(d.venue)||'[VENUE]';
+  const m={litigation:`Any dispute arising from or in connection with this Agreement shall be submitted to the exclusive jurisdiction of the appropriate courts (RTC, MeTC, or MTC, as applicable) in ${v}, Philippines.`,arbitration:`Any dispute shall be finally settled by arbitration under RA 9285 and the applicable rules of the Philippine Dispute Resolution Center, Inc. (PDRCI). Place of arbitration: ${v}, Philippines. Language: English or Filipino. The arbitral award shall be final and binding and enforceable in any competent court.`,mediation:`Any dispute shall first be submitted to mediation before a mutually agreed mediator. If mediation fails within thirty (30) days, either Party may resort to court proceedings before the courts of ${v}, Philippines.`,'adr-first':`The Parties agree to first attempt resolution through ADR (mediation, then arbitration if mediation fails) pursuant to RA 9285. Only upon failure of ADR proceedings may either Party resort to court litigation before the appropriate courts of ${v}, Philippines.`,ciac:`All disputes, including those arising from construction activities or related professional services, shall be submitted to the Construction Industry Arbitration Commission (CIAC) pursuant to EO 1008 and applicable CIAC Arbitration Rules. The CIAC award shall be final and immediately executory.`,ibp:`Disputes relating to professional fees or conduct shall first be submitted to the Integrated Bar of the Philippines (IBP) for mediation or arbitration before either Party resorts to court action.`};
+  return m[d.disputeMode]||m.litigation;
+}
+
+function buildContractHTML(d,version){
+  const now=new Date();
+  const dateStr=now.toLocaleDateString('en-PH',{year:'numeric',month:'long',day:'numeric'});
+  const timeStr=now.toLocaleTimeString('en-PH',{hour:'2-digit',minute:'2-digit'});
+  const title=d.contractTitle||`Engagement Agreement — ${d.caseType||'Legal Services'}`;
+  const cur=d.currency||'PHP';
+
+  const optClauses=buildOptClauses(d);
+  const disputeText=buildDisputeText(d);
+
+  let secN=0;const sec=(t,body)=>{secN++;return`<div class="sec"><div class="sec-hd"><span class="sn">${secN}.</span><span class="st">${t.toUpperCase()}</span></div><div class="sb">${body}</div></div>`;};
+
+  const repBlock=d.repName?`<br><em>Represented by: <strong>${esc(d.repName)}</strong>, ${esc(d.repDesignation)||'Authorized Representative'}, pursuant to ${esc(d.repAuthDoc)||'Board Resolution'} attached hereto as Annex C.</em>`:'';
+  const idBlock=d.clientIDType&&d.clientIDNo?`<br>Identification: ${esc(d.clientIDType)} No. ${esc(d.clientIDNo)}`:'';
+  const ctcBlock=d.clientCTC?`<br>CTC No.: ${esc(d.clientCTC)}`:'';
+
+  const metaRows=[['Case / Matter Type',esc(d.caseType)],d.docketNo&&['Docket / Case No.',esc(d.docketNo)],d.courtAgency&&['Court / Agency / Tribunal',esc(d.courtAgency)],d.opposingParty&&['Opposing Party',esc(d.opposingParty)],d.relatedCases&&['Related Cases',esc(d.relatedCases)],d.startDate&&['Engagement Start Date',fd(d.startDate)],['Governing Law',esc(d.governingLaw)||'Republic of the Philippines'],d.venue&&['Venue / Situs',esc(d.venue)]].filter(Boolean);
+  const metaHTML=`<table style="width:100%;border-collapse:collapse;font-size:10pt;margin:10px 0">${metaRows.map(([k,v])=>`<tr><td style="padding:5px 10px;border:1px solid #ddd;font-weight:600;width:38%;background:#fafaf8">${k}</td><td style="padding:5px 10px;border:1px solid #ddd">${v}</td></tr>`).join('')}</table>`;
+
+  const annexes=[];if(d.annexA)annexes.push('Annex A — Detailed Fee Schedule');if(d.annexB)annexes.push('Annex B — Detailed Scope of Work');if(d.annexC)annexes.push('Annex C — Board Resolution / Special Power of Attorney');
+  const annexBlock=annexes.length?`<p>The following documents are attached and form an integral part of this Agreement:</p><ul>${annexes.map(a=>`<li>${a}</li>`).join('')}</ul>`:'';
+
+  const html=`<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><title>${esc(title)}</title>
+<style>
+*{box-sizing:border-box}body{font-family:'Times New Roman',Times,Georgia,serif;font-size:11pt;color:#111;background:#fff;line-height:1.75;margin:0;padding:0}
+.w{max-width:760px;margin:0 auto;padding:48px 56px}
+.dh{text-align:center;margin-bottom:28px;border-bottom:3px double #8B6914;padding-bottom:20px}
+.dh .logo{font-size:8.5pt;color:#888;letter-spacing:2px;text-transform:uppercase;margin-bottom:6px}
+.dh .dt{font-size:15pt;font-weight:bold;text-transform:uppercase;letter-spacing:.5px;color:#111;margin-bottom:6px}
+.dh .ds{font-size:10pt;color:#444}
+.meta{display:flex;justify-content:space-between;font-size:9pt;color:#555;margin-top:10px}
+.vb{background:#f5f0e8;border:1px solid #d4b76a;border-radius:4px;padding:2px 10px;font-size:9pt;font-weight:bold;color:#8B6914}
+.parties{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin:20px 0;background:#fafaf8;border:1px solid #e0d6be;border-radius:6px;padding:18px}
+.pl{font-size:8pt;font-weight:800;text-transform:uppercase;letter-spacing:2px;color:#8B6914;margin-bottom:6px;border-bottom:1px solid #e0d6be;padding-bottom:4px}
+.pn{font-size:12pt;font-weight:bold;margin-bottom:6px}
+.pd{font-size:10pt;color:#333;line-height:1.6}
+.rec{background:#fafaf8;border-left:3px solid #d4b76a;padding:14px 18px;margin:20px 0;font-style:italic;font-size:10.5pt}
+.tf{font-weight:bold;font-style:normal;text-align:center;margin:14px 0;font-size:10.5pt}
+.sec{margin:20px 0}
+.sec-hd{display:flex;gap:10px;align-items:flex-start;margin-bottom:8px}
+.sn{font-size:12pt;font-weight:800;color:#8B6914;min-width:28px;flex-shrink:0;line-height:1.5}
+.st{font-size:11.5pt;font-weight:800;text-transform:uppercase;letter-spacing:.5px;line-height:1.5}
+.sb{padding-left:38px;font-size:11pt}.sb p{margin:0 0 8px}.sb ul,.sb ol{margin:6px 0 8px 20px}.sb li{margin-bottom:5px}
+hr.thick{border:none;border-top:2px solid #8B6914;margin:28px 0}
+hr.thin{border:none;border-top:1px solid #ddd;margin:18px 0}
+.gp{background:#fafaf8;border:1px solid #e0d6be;border-radius:6px;padding:18px 22px;margin:20px 0}
+.gpt{font-size:10.5pt;font-weight:800;text-transform:uppercase;letter-spacing:1px;color:#8B6914;margin-bottom:10px}
+.gpi{margin-bottom:8px;font-size:10.5pt}.gpi strong{text-transform:uppercase}
+.sigs{margin-top:36px}
+.sigs-title{font-size:11pt;font-weight:800;text-transform:uppercase;text-align:center;margin-bottom:20px;letter-spacing:1px;color:#8B6914}
+.sg{display:grid;grid-template-columns:1fr 1fr;gap:36px;margin-bottom:36px}
+.spl{font-size:8.5pt;font-weight:800;text-transform:uppercase;letter-spacing:1.5px;color:#8B6914;margin-bottom:18px}
+.sl{border-bottom:1px solid #333;height:40px;display:block;margin-bottom:6px}
+.sn2{font-weight:bold;font-size:10.5pt}.sd{font-size:9.5pt;color:#444}
+.sdg{margin-top:14px}.sdg .sl{max-width:180px}
+.wg{display:grid;grid-template-columns:1fr 1fr;gap:36px;margin-top:18px}
+.wl{font-size:9pt;font-weight:700;color:#666;margin-bottom:26px;text-transform:uppercase;letter-spacing:1px}
+.not{background:#fafaf8;border:1px solid #e0d6be;border-radius:6px;padding:22px;margin-top:28px;font-size:10pt}
+.not-title{text-align:center;font-weight:800;text-transform:uppercase;margin-bottom:14px;font-size:11pt}
+.not .sl{max-width:280px}
+.foot{margin-top:36px;border-top:1px solid #ddd;padding-top:10px;font-size:8.5pt;color:#888;text-align:center}
+.init{font-size:8.5pt;color:#999;text-align:right;margin-top:16px;font-style:italic}
+@media print{body{font-size:10.5pt}.w{padding:0;max-width:none}@page{size:A4;margin:2.5cm 2cm 2.5cm 2.5cm}}
+</style></head><body><div class="w">
+
+<div class="dh">
+<div class="logo">Republic of the Philippines &middot; Philippine Legal Document</div>
+<div class="dt">${esc(title)}</div>
+<div class="ds">Engagement Contract for Legal Services</div>
+<div class="meta"><span>Date: <strong>${dateStr}</strong></span><span class="vb">Doc. No. ${version}</span></div>
+</div>
+
+<div class="parties">
+<div>
+<div class="pl">Counsel</div>
+<div class="pn">${esc(d.attyName)||'[Counsel Name]'}</div>
+<div class="pd">
+${d.attyFirm?esc(d.attyFirm)+'<br>':''}
+${esc(d.attyAddress)||'[Address]'}<br>
+${d.attyIBP?`IBP No.: ${esc(d.attyIBP)}${d.attyIBPChapter?' ('+esc(d.attyIBPChapter)+')':''}<br>`:''}
+${d.attyPTR?`PTR No.: ${esc(d.attyPTR)}<br>`:''}
+${d.attyRoll?`Roll No.: ${esc(d.attyRoll)}<br>`:''}
+${d.attyMCLE?`MCLE: ${esc(d.attyMCLE)}<br>`:''}
+${d.attyEmail?esc(d.attyEmail):''}${d.attyContact?` &middot; ${esc(d.attyContact)}`:''}
+</div>
+</div>
+<div>
+<div class="pl">Client</div>
+<div class="pn">${esc(d.clientName)||'[Client Name]'}</div>
+<div class="pd">
+${d.clientType?esc(d.clientType)+'<br>':''}
+${esc(d.clientAddress)||'[Address]'}<br>
+${d.clientNationality?'Nationality: '+esc(d.clientNationality)+'<br>':''}
+${d.clientCivilStatus&&d.clientCivilStatus!=='N/A (Entity)'?'Civil Status: '+esc(d.clientCivilStatus)+'<br>':''}
+${d.clientTIN?'TIN: '+esc(d.clientTIN)+'<br>':''}
+${d.clientEmail?esc(d.clientEmail):''}${d.clientContact?` &middot; ${esc(d.clientContact)}`:''}
+${idBlock}${ctcBlock}${repBlock}
+</div>
+</div>
+</div>
+
+<div class="rec">
+<strong>WITNESSETH:</strong><br><br>
+WHEREAS, the CLIENT desires to engage and retain the professional legal services of the COUNSEL in connection with the matter described herein;<br><br>
+WHEREAS, the COUNSEL is willing and able to accept the engagement, subject to the terms and conditions of this Agreement;<br><br>
+WHEREAS, the Parties intend to establish a transparent, professional, and mutually beneficial attorney-client relationship governed by this Agreement and the Code of Professional Responsibility and Accountability (CPRA) of the Philippines;
+</div>
+<div class="tf">NOW, THEREFORE, for and in consideration of the foregoing premises and the mutual covenants herein, the Parties agree as follows:</div>
+<hr class="thick">
+
+${sec('Nature and Background of Engagement', metaHTML+`<p>${esc(d.caseDesc).replace(/\n/g,'<br>')||'[Description of the legal matter.]'}</p>`)}
+${sec('Scope of Legal Representation', `<p><strong>Services Included:</strong><br>${esc(d.scopeText).replace(/\n/g,'<br>')||'[To be specified.]'}</p>${d.exclusionsText?`<p><strong>Exclusions and Limitations:</strong><br>${esc(d.exclusionsText).replace(/\n/g,'<br>')}</p>`:''}${annexBlock}`)}
+${sec("Attorney's Fees, Costs, and Expenses", buildFeeBody(d))}
+${d.paymentSchedule&&d.paymentSchedule.length?sec('Payment Schedule',buildScheduleHTML(d)):''}
+${optClauses.map(([t,b])=>sec(t,`<p>${b}</p>`)).join('\n')}
+${sec('Dispute Resolution',`<p>${disputeText}</p>`)}
+${sec('Additional Terms and Special Conditions',d.additionalTerms?`<p>${esc(d.additionalTerms).replace(/\n/g,'<br>')}</p>`:'<p>None.</p>')}
+
+<hr class="thick">
+<div class="gp">
+<div class="gpt">General Provisions</div>
+<div class="gpi"><strong>Entire Agreement.</strong> This Agreement constitutes the entire agreement between the Parties and supersedes all prior negotiations, representations, and understandings.</div>
+<div class="gpi"><strong>Amendments.</strong> No modification shall be valid unless in writing and signed by both Parties.</div>
+<div class="gpi"><strong>Severability.</strong> If any provision is found void or unenforceable, it shall be severed; remaining provisions continue in full force.</div>
+<div class="gpi"><strong>Waiver.</strong> No failure or delay in exercising any right shall operate as a waiver thereof.</div>
+<div class="gpi"><strong>Governing Law.</strong> This Agreement is governed by the laws of the ${esc(d.governingLaw)||'Republic of the Philippines'}, including the Rules of Court and the CPRA.</div>
+<div class="gpi"><strong>Notices.</strong> All notices shall be in writing, delivered by personal service, registered mail, or email with read receipt, to the addresses stated herein.</div>
+<div class="gpi"><strong>Counterparts.</strong> This Agreement may be signed in counterparts, each an original, all constituting one instrument.</div>
+</div>
+<hr class="thick">
+
+<div class="sigs">
+<div class="sigs-title">Signatures</div>
+<p style="font-size:10.5pt;margin-bottom:22px">IN WITNESS WHEREOF, the Parties have hereunto affixed their signatures on the date and at the place first written above.</p>
+<div class="sg">
+<div>
+<div class="spl">Counsel</div>
+<span class="sl"></span>
+<div class="sn2">${esc(d.attyName)||'[Counsel Name]'}</div>
+<div class="sd">${d.attyFirm?esc(d.attyFirm)+'<br>':''}</div>
+<div class="sd">Roll No.: ${esc(d.attyRoll)||'___________'}</div>
+<div class="sd">IBP No.: ${esc(d.attyIBP)||'___________'}</div>
+${d.attyMCLE?`<div class="sd">MCLE: ${esc(d.attyMCLE)}</div>`:''}
+<div class="sdg"><div style="font-size:9pt;margin-bottom:4px">Date Signed:</div><span class="sl"></span></div>
+</div>
+<div>
+<div class="spl">Client</div>
+<span class="sl"></span>
+<div class="sn2">${esc(d.clientName)||'[Client Name]'}</div>
+<div class="sd">${d.clientType?esc(d.clientType)+'<br>':''}</div>
+${d.repName?`<div class="sd">By: ${esc(d.repName)}, ${esc(d.repDesignation)||'Authorized Representative'}</div>`:''}
+${d.clientIDType?`<div class="sd">${esc(d.clientIDType)}: ${esc(d.clientIDNo)||'___________'}</div>`:''}
+${d.clientCTC?`<div class="sd">CTC No.: ${esc(d.clientCTC)}</div>`:''}
+<div class="sdg"><div style="font-size:9pt;margin-bottom:4px">Date Signed:</div><span class="sl"></span></div>
+</div>
+</div>
+<hr class="thin">
+<div style="font-size:10pt;font-weight:700;text-transform:uppercase;margin-bottom:14px;letter-spacing:.5px">Signed in the Presence of:</div>
+<div class="wg">
+<div><div class="wl">Witness 1</div><span class="sl"></span><div style="font-size:9.5pt">Printed Name: <span style="border-bottom:1px solid #aaa;display:inline-block;min-width:150px">&nbsp;</span></div></div>
+<div><div class="wl">Witness 2</div><span class="sl"></span><div style="font-size:9.5pt">Printed Name: <span style="border-bottom:1px solid #aaa;display:inline-block;min-width:150px">&nbsp;</span></div></div>
+</div>
+<div class="init">All Parties are requested to initial each page at the bottom margin.</div>
+</div>
+
+<hr class="thick">
+<div class="not">
+<div class="not-title">Acknowledgment</div>
+<p style="margin:0 0 4px"><strong>Republic of the Philippines</strong> &nbsp;&nbsp;)</p>
+<p style="margin:0 0 4px;padding-left:90px">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;) &nbsp;<em>S.S.</em></p>
+<p style="margin:0 0 16px"><strong>${esc(d.venue)||'__________________'}</strong> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;)</p>
+<p>BEFORE ME, a Notary Public for and in the above jurisdiction, personally appeared the following Parties, who exhibited their competent evidence of identity:</p>
+<table style="width:100%;border-collapse:collapse;font-size:10pt;margin:10px 0">
+<thead><tr style="background:#f5f0e8"><th style="border:1px solid #ddd;padding:6px 10px;text-align:left">Name</th><th style="border:1px solid #ddd;padding:6px 10px;text-align:left">ID Presented</th><th style="border:1px solid #ddd;padding:6px 10px;text-align:left">ID Number</th></tr></thead>
+<tbody>
+<tr><td style="border:1px solid #ddd;padding:6px 10px">${esc(d.attyName)||'[Counsel]'}</td><td style="border:1px solid #ddd;padding:6px 10px">[Gov't Issued ID]</td><td style="border:1px solid #ddd;padding:6px 10px">_________________</td></tr>
+<tr><td style="border:1px solid #ddd;padding:6px 10px">${esc(d.repName||d.clientName)||'[Client]'}</td><td style="border:1px solid #ddd;padding:6px 10px">${esc(d.clientIDType)||'[Gov\'t Issued ID]'}</td><td style="border:1px solid #ddd;padding:6px 10px">${esc(d.clientIDNo)||'_________________'}</td></tr>
+</tbody></table>
+<p>known to me and known to be the same persons who executed the foregoing instrument, and acknowledged that the same is their free and voluntary act and deed, as well as that of any entity represented, if applicable.</p>
+<p>This instrument consists of <strong>[&nbsp;&nbsp;&nbsp;]</strong> (___) pages, including this page on which the acknowledgment is written.</p>
+<p>WITNESS MY HAND AND SEAL on this <strong>______</strong> day of <strong>______________________</strong>, 20<strong>___</strong> at <strong>${esc(d.venue)||'__________________'}</strong>, Philippines.</p>
+<div class="notarial-sig" style="margin-top:28px">
+<span class="sl not" style="max-width:280px;display:block;height:48px;background:transparent;border-bottom:1px solid #333"></span>
+<div style="font-size:10.5pt;font-weight:bold;margin-top:4px">NOTARY PUBLIC</div>
+<div style="font-size:9.5pt;margin-top:6px;line-height:1.8">
+Notarial Commission No.: ___________________<br>
+Until December 31, 20_____<br>
+PTR No.: ___________________<br>
+IBP No.: ___________________<br>
+IBP Chapter: ___________________<br>
+Roll No.: ___________________<br>
+MCLE Compliance No.: ___________________<br>
+Doc. No.: ______; Page No.: ______; Book No.: ______; Series of 20_____.
+</div>
+</div>
+</div>
+
+<div class="foot">
+Generated by <strong>LexDraft PH</strong> &middot; ${dateStr} ${timeStr} &middot; Document Version: ${version}<br>
+<em>DISCLAIMER: This is a structured template generated for review by a licensed legal professional. It does not constitute legal advice. Verify all terms and details before execution. LexDraft PH assumes no liability for the use of generated documents.</em>
+</div>
+
+</div></body></html>`;
+  return html;
+}
+
+function buildPlainText(d,version){
+  const now=new Date();const ds=now.toLocaleDateString('en-PH',{year:'numeric',month:'long',day:'numeric'});
+  const title=d.contractTitle||`Engagement Agreement — ${d.caseType||'Legal Services'}`;
+  const cur=d.currency||'PHP';const L='='.repeat(60);const l='─'.repeat(60);
+  let t=`${L}\n${title.toUpperCase()}\nENGAGEMENT CONTRACT FOR LEGAL SERVICES\nDocument No.: ${version} | Date: ${ds}\n${L}\n\n`;
+  t+=`COUNSEL: ${d.attyName||'[Name]'}\n${d.attyFirm?d.attyFirm+'\n':''}${d.attyAddress||'[Address]'}\n`;
+  if(d.attyIBP)t+=`IBP No.: ${d.attyIBP}${d.attyIBPChapter?' ('+d.attyIBPChapter+')':''}\n`;
+  if(d.attyPTR)t+=`PTR No.: ${d.attyPTR}\n`;if(d.attyRoll)t+=`Roll No.: ${d.attyRoll}\n`;
+  if(d.attyMCLE)t+=`MCLE: ${d.attyMCLE}\n`;
+  t+=`\nCLIENT: ${d.clientName||'[Client]'} (${d.clientType||'Individual'})\n${d.clientAddress||'[Address]'}\n`;
+  if(d.clientTIN)t+=`TIN: ${d.clientTIN}\n`;
+  if(d.clientIDType&&d.clientIDNo)t+=`ID: ${d.clientIDType} No. ${d.clientIDNo}\n`;
+  if(d.repName)t+=`Rep.: ${d.repName}, ${d.repDesignation||''}\n`;
+  t+=`\n${L}\n\n`;
+  const secs=[];
+  secs.push(`NATURE OF ENGAGEMENT\nCase Type: ${d.caseType||'[N/A]'}\nVenue: ${d.venue||'[TBD]'}\nStart Date: ${d.startDate?fd(d.startDate):'[TBD]'}\n${d.docketNo?'Docket No.: '+d.docketNo+'\n':''}${d.courtAgency?'Court/Agency: '+d.courtAgency+'\n':''}${d.opposingParty?'Opposing Party: '+d.opposingParty+'\n':''}\nDescription:\n${d.caseDesc||'[To be described.]'}`);
+  secs.push(`SCOPE\nIncluded: ${d.scopeText||'[To be specified.]'}${d.exclusionsText?'\nExclusions: '+d.exclusionsText:''}`);
+  secs.push(`ATTORNEY'S FEES\n[See full fee details in the styled HTML version.]`);
+  if(d.paymentSchedule&&d.paymentSchedule.length)secs.push(`PAYMENT SCHEDULE\n${d.paymentSchedule.map((p,i)=>`${i+1}. ${p.milestone||'[Milestone]'}: ${fp(p.amount,cur)}${p.note?' — '+p.note:''}`).join('\n')}`);
+  buildOptClauses(d).forEach(([ot,ob])=>secs.push(`${ot}\n${ob}`));
+  secs.push(`DISPUTE RESOLUTION\n${buildDisputeText(d)}`);
+  if(d.additionalTerms)secs.push(`ADDITIONAL TERMS\n${d.additionalTerms}`);
+  secs.forEach((s,i)=>{t+=`${i+1}. ${s}\n\n${l}\n\n`;});
+  t+=`IN WITNESS WHEREOF:\n\nCOUNSEL: ____________________________\n${d.attyName||'[Counsel]'}\nRoll No.: ${d.attyRoll||'__________'}\nDate: ____________________\n\nCLIENT: ____________________________\n${d.clientName||'[Client]'}\nDate: ____________________\n\nWITNESSES:\n_________________________   _________________________\nWitness 1                   Witness 2\n\n${L}\nGenerated by LexDraft PH | ${ds} | Version: ${version}\nDISCLAIMER: Template only — not legal advice.\n${L}`;
+  return t;
+}
+
+let currentHTML='',currentTxt='';
+
+function generateContract(){
+  const ack=document.getElementById('disclaimer-ack');
+  if(!ack.checked){showToast('⚠ Please acknowledge the disclaimer first');return;}
+  const d=collect();
+  if(!d.attyName||!d.clientName){showToast('⚠ Counsel and Client names are required');return;}
+  const version=nextVer();
+  const title=d.contractTitle||`Engagement Agreement — ${d.caseType||'Legal Services'}`;
+  const dateStr=new Date().toLocaleDateString('en-PH',{year:'numeric',month:'long',day:'numeric'});
+
+  currentHTML=buildContractHTML(d,version);
+  currentTxt=buildPlainText(d,version);
+
+  const frame=document.getElementById('contract-preview-frame');
+  frame.innerHTML='';
+  const iframe=document.createElement('iframe');
+  iframe.style.cssText='width:100%;height:620px;border:none;display:block;border-radius:12px';
+  iframe.setAttribute('title','Generated Contract Preview');
+  frame.appendChild(iframe);
+  iframe.contentDocument.open();iframe.contentDocument.write(currentHTML);iframe.contentDocument.close();
+
+  document.getElementById('output-meta').textContent=`${title} · ${dateStr}`;
+  document.getElementById('output-version-badge').textContent=version;
+  document.getElementById('contract-output-wrap').style.display='block';
+
+  const log=getLog();
+  log.unshift({version,dateStr,title,client:d.clientName,caseType:d.caseType,data:d,savedAt:new Date().toISOString()});
+  localStorage.setItem(LS_LOG,JSON.stringify(log.slice(0,100)));
+
+  refreshDashboard();showToast('✅ Contract generated successfully!');
+  setTimeout(()=>document.getElementById('contract-output-wrap').scrollIntoView({behavior:'smooth'}),200);
+}
+
+function downloadHTML(){
+  if(!currentHTML){showToast('⚠ Generate a contract first');return;}
+  const ver=document.getElementById('output-version-badge').textContent;
+  const title=(document.getElementById('output-meta').textContent.split(' · ')[0]||'Contract').replace(/[^a-z0-9]/gi,'_');
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([currentHTML],{type:'text/html'}));
+  a.download=`${title}_${ver}.html`;a.click();showToast('⬇ HTML downloaded!');
+}
+function downloadTxt(){
+  if(!currentTxt){showToast('⚠ Generate a contract first');return;}
+  const ver=document.getElementById('output-version-badge').textContent;
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([currentTxt],{type:'text/plain'}));
+  a.download=`Contract_${ver}.txt`;a.click();showToast('⬇ Text file downloaded!');
+}
+function exportPDF(){showToast('🖨 Print dialog → Save as PDF',3500);setTimeout(()=>window.print(),900);}
+function copyToClipboard(){
+  if(!currentTxt){showToast('⚠ Generate a contract first');return;}
+  if(navigator.clipboard){navigator.clipboard.writeText(currentTxt).then(()=>showToast('📋 Copied to clipboard!'));}
+  else{const ta=document.createElement('textarea');ta.value=currentTxt;document.body.appendChild(ta);ta.select();document.execCommand('copy');document.body.removeChild(ta);showToast('📋 Copied!');}
+}
+
+function saveDraft(){
+  const d=collect();const drafts=getDrafts();const id=Date.now();
+  drafts.unshift({id,title:d.contractTitle||d.caseType||'Untitled Contract',client:d.clientName,caseType:d.caseType,savedAt:new Date().toISOString(),data:d});
+  localStorage.setItem(LS_DRAFTS,JSON.stringify(drafts.slice(0,50)));
+  showToast('💾 Draft saved!');refreshDashboard();
+}
+
+function loadDraft(id){
+  const dr=getDrafts().find(x=>x.id==id);if(!dr?.data){showToast('⚠ Draft not found');return;}
+  const d=dr.data;
+  const sv=(fid,v)=>{const e=document.getElementById(fid);if(e)e.value=v||'';};
+  const sc=(fid,v)=>{const e=document.getElementById(fid);if(e)e.checked=!!v;};
+  [['atty-name',d.attyName],['atty-firm',d.attyFirm],['atty-address',d.attyAddress],['atty-ibp',d.attyIBP],['atty-ibp-chapter',d.attyIBPChapter],['atty-ptr',d.attyPTR],['atty-roll',d.attyRoll],['atty-mcle',d.attyMCLE],['atty-email',d.attyEmail],['atty-contact',d.attyContact],['atty-vat',d.attyVAT],['client-name',d.clientName],['client-type',d.clientType],['client-nationality',d.clientNationality],['client-civil-status',d.clientCivilStatus],['client-address',d.clientAddress],['client-email',d.clientEmail],['client-contact',d.clientContact],['client-tin',d.clientTIN],['client-id-type',d.clientIDType],['client-id-no',d.clientIDNo],['client-ctc',d.clientCTC],['rep-name',d.repName],['rep-designation',d.repDesignation],['rep-auth-doc',d.repAuthDoc],['contract-title',d.contractTitle],['case-type',d.caseType],['case-desc',d.caseDesc],['docket-no',d.docketNo],['court-agency',d.courtAgency],['opposing-party',d.opposingParty],['related-cases',d.relatedCases],['start-date',d.startDate],['governing-law',d.governingLaw],['venue',d.venue],['currency',d.currency],['fee-type',d.feeType],['fixed-amount',d.fixedAmount],['hourly-rate',d.hourlyRate],['hourly-estimate',d.hourlyEstimate],['billing-period',d.billingPeriod],['contingent-pct',d.contingentPct],['contingent-basis',d.contingentBasis],['no-recovery',d.noRecovery],['hybrid-fixed',d.hybridFixed],['hybrid-pct',d.hybridPct],['retainer-amount',d.retainerAmount],['retainer-duration',d.retainerDuration],['retainer-day',d.retainerDay],['appearance-fee',d.appearanceFee],['appearance-type',d.appearanceType],['late-pct',d.latePct],['grace-period',d.gracePeriod],['expenses-clause',d.expensesClause],['payment-method',d.paymentMethod],['bank-name',d.bankName],['bank-account-name',d.bankAccountName],['bank-account-no',d.bankAccountNo],['scope-text',d.scopeText],['exclusions-text',d.exclusionsText],['dispute-mode',d.disputeMode],['additional-terms',d.additionalTerms]].forEach(([f,v])=>sv(f,v));
+  [['toggle-vat',d.toggleVAT],['toggle-late-payment',d.toggleLate],['toggle-retainer',d.tRetainer],['toggle-confidentiality',d.tConf],['toggle-termination',d.tTerm],['toggle-conflict',d.tConflict],['toggle-no-guarantee',d.tNoGuarantee],['toggle-cooperation',d.tCooperation],['toggle-lien',d.tLien],['toggle-suspension',d.tSuspension],['toggle-files',d.tFiles],['toggle-comms',d.tComms],['toggle-successor',d.tSuccessor],['toggle-billing-dispute',d.tBillDisp],['toggle-force',d.tForce],['toggle-dpa',d.tDPA],['toggle-amla',d.tAMLA],['toggle-esign',d.tESign],['annex-a',d.annexA],['annex-b',d.annexB],['annex-c',d.annexC]].forEach(([f,v])=>sc(f,v));
+  updateFeeFields();toggleLateFields();
+  const list=document.getElementById('payment-schedule-list');list.innerHTML='';paymentRows=[];
+  if(d.paymentSchedule)d.paymentSchedule.forEach(p=>addPaymentRow(p.milestone,p.amount,p.note));
+  switchView('new-contract');showToast('📂 Draft loaded!');
+}
+
+function renderLog(filter=''){
+  const log=getLog();
+  const filtered=filter?log.filter(e=>(e.title||'').toLowerCase().includes(filter)||(e.version||'').toLowerCase().includes(filter)||(e.client||'').toLowerCase().includes(filter)):log;
+  const container=document.getElementById('log-container');
+  if(!filtered.length){container.innerHTML=`<div class="empty-state"><div class="empty-icon">📋</div><div style="font-size:var(--fs-md);font-weight:600;color:var(--text-2);margin-bottom:4px">No entries found</div><div class="caption">Generated contracts appear here</div></div>`;return;}
+  container.innerHTML=`<div class="log-grid"><div class="log-grid-header"><div>Version</div><div>Title / Client / Date</div><div>Action</div></div>${filtered.map(e=>`<div class="log-row"><div><span class="log-version">${e.version}</span></div><div style="flex-direction:column;align-items:flex-start;gap:2px"><div style="font-size:var(--fs-sm);font-weight:600;color:var(--text-1)">${esc(e.title)||'Untitled'}</div><div style="font-size:var(--fs-sm);color:var(--text-3)">${esc(e.client)||'—'} &middot; ${new Date(e.savedAt).toLocaleDateString('en-PH',{year:'numeric',month:'short',day:'numeric'})}</div></div><div><button class="btn btn-ghost btn-sm" onclick="restoreFromLog('${e.version}')">Restore</button></div></div>`).join('')}</div>`;
+}
+function filterLog(){renderLog(document.getElementById('log-search').value.toLowerCase());}
+function clearAllLogs(){if(!confirm('Clear all revision logs?'))return;localStorage.removeItem(LS_LOG);renderLog();showToast('🗑 Logs cleared');}
+function restoreFromLog(version){
+  const entry=getLog().find(e=>e.version===version);if(!entry?.data){showToast('⚠ No data for this version');return;}
+  const id=Date.now();const drafts=getDrafts();
+  drafts.unshift({id,title:entry.title,client:entry.client,caseType:entry.caseType,savedAt:new Date().toISOString(),data:entry.data});
+  localStorage.setItem(LS_DRAFTS,JSON.stringify(drafts));loadDraft(id);showToast('↩ Restored '+version);
+}
+
+function refreshDashboard(){
+  const drafts=getDrafts(),log=getLog(),p=getProfile();
+  document.getElementById('stat-drafts').textContent=drafts.length;
+  document.getElementById('stat-generated').textContent=log.length;
+  document.getElementById('stat-revisions').textContent=log.length;
+  document.getElementById('stat-clients').textContent=[...new Set(drafts.map(d=>d.client).filter(Boolean))].length;
+  const n=document.getElementById('dash-lawyer-name');if(n&&p.name)n.textContent=p.name;
+  const listEl=document.getElementById('dash-drafts-list');
+  if(!drafts.length){listEl.innerHTML=`<div class="empty-state"><div class="empty-icon">📁</div><div style="font-size:var(--fs-md);font-weight:600;color:var(--text-2);margin-bottom:4px">No drafts yet</div><div class="caption">Start a new contract to see it here</div></div>`;return;}
+  listEl.innerHTML=drafts.slice(0,6).map(d=>`<div class="draft-card" onclick="loadDraft(${d.id})" role="button" tabindex="0" onkeydown="if(event.key==='Enter')loadDraft(${d.id})"><div class="draft-card-header"><div class="draft-card-title">${esc(d.title)||'Untitled'}</div><span class="badge badge-gold">${esc((d.caseType||'General').substring(0,18))}</span></div><div class="draft-card-meta"><span class="draft-card-time">${esc(d.client)||'No client'}</span><span class="draft-card-time">&middot; ${new Date(d.savedAt).toLocaleDateString('en-PH')}</span></div></div>`).join('');
+}
+
+function loadSettingsProfile(){
+  const p=getProfile();
+  [['s-atty-name',p.name],['s-atty-firm',p.firm],['s-atty-ibp',p.ibp],['s-atty-roll',p.roll],['s-atty-mcle',p.mcle]].forEach(([id,v])=>{const e=document.getElementById(id);if(e)e.value=v||'';});
+}
+function saveProfile(){
+  const p={name:gv('s-atty-name'),firm:gv('s-atty-firm'),ibp:gv('s-atty-ibp'),roll:gv('s-atty-roll'),mcle:gv('s-atty-mcle')};
+  localStorage.setItem(LS_PROFILE,JSON.stringify(p));
+  document.getElementById('dash-lawyer-name').textContent=p.name||'Atty. —';
+  showToast('✅ Profile saved!');
+}
+
+function exportData(){
+  const b=new Blob([JSON.stringify({profile:getProfile(),drafts:getDrafts(),log:getLog(),exportedAt:new Date().toISOString()},null,2)],{type:'application/json'});
+  const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=`lexdraft-ph-backup-${Date.now()}.json`;a.click();showToast('📦 Data exported!');
+}
+function importData(event){
+  const file=event.target.files[0];if(!file)return;
+  const r=new FileReader();r.onload=e=>{try{const d=JSON.parse(e.target.result);if(d.profile)localStorage.setItem(LS_PROFILE,JSON.stringify(d.profile));if(d.drafts)localStorage.setItem(LS_DRAFTS,JSON.stringify(d.drafts));if(d.log)localStorage.setItem(LS_LOG,JSON.stringify(d.log));showToast('✅ Data imported!');refreshDashboard();}catch{showToast('⚠ Invalid JSON file');}};r.readAsText(file);
+}
+function clearAllData(){
+  if(!confirm('Delete ALL saved data? This is permanent.'))return;
+  [LS_PROFILE,LS_DRAFTS,LS_LOG].forEach(k=>localStorage.removeItem(k));
+  showToast('🗑 All data cleared');refreshDashboard();
+}
+
+(function init(){
+  const di=document.getElementById('start-date');if(di)di.value=new Date().toISOString().split('T')[0];
+  const p=getProfile();
+  if(p.name){const e=document.getElementById('atty-name');if(e&&!e.value)e.value=p.name;document.getElementById('dash-lawyer-name').textContent=p.name;}
+  if(p.firm){const e=document.getElementById('atty-firm');if(e&&!e.value)e.value=p.firm;}
+  if(p.ibp){const e=document.getElementById('atty-ibp');if(e&&!e.value)e.value=p.ibp;}
+  if(p.roll){const e=document.getElementById('atty-roll');if(e&&!e.value)e.value=p.roll;}
+  if(p.mcle){const e=document.getElementById('atty-mcle');if(e&&!e.value)e.value=p.mcle;}
+  addPaymentRow('Upon signing of this Agreement','','Within 3 banking days');
+  refreshDashboard();updateOnlineStatus();
+  document.querySelectorAll('.nav-item').forEach(btn=>{btn.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();btn.click();}});});
+})();
+</script>
+</body></html>
